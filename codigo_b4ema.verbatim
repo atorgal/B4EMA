@@ -1,0 +1,69 @@
+library(dplyr)
+
+data_origin <- read.csv("train_genetic_disorders.csv/train_genetic_disorders.csv")
+
+# 1.Observación-------------------------
+
+table(data_origin$Genetic.Disorder, data_origin$Disorder.Subclass)
+
+# 2.Este código crea la tabla ausentes por_subclase tomando los datos de data_origin---------------------------------------
+# y agrupándolos según cada categoría de Disorder. Subclass (group_by). Luego, resume
+# cada grupo (summarise) calculando el total de registros (total_casos = n()), sumando
+# todas las celdas nulas (NA), vacías ("") o con un espacio (" ") en las 9 columnas
+# seleccionadas (ausentes), y dividiendo ese total entre las celdas evaluadas
+# (total_casos * 9) para obtener el porcentaje redondeado a dos decimales. Finalmente,
+# ordena la tabla resultante de menor a mayor porcentaje de datos ausentes (arrange).
+
+ausentes_por_subclase <- data_origin %>%
+  group_by(Disorder.Subclass) %>%
+  summarise(total_casos = n(),
+            ausentes = sum(is.na(Patient.Age) | Patient.Age== "" | Patient.Age ==" ",
+                           is.na(Gender) | Gender == "" | Gender == " ",
+                           is.na(Genes.in.mother.s.side) | Genes.in.mother.s.side == "" | Genes.in.mother.s.side == " ",
+                           is.na(Inherited.from.father) | Inherited.from.father == "" | Inherited.from.father == " ",
+                           is.na(Genetic.Disorder) | Genetic.Disorder == "" | Genetic.Disorder == " ",
+                           is.na(Maternal.gene) | Maternal.gene == "" | Maternal.gene == " ", 
+                           is.na(Paternal.gene) | Paternal.gene == "" | Paternal.gene == " ",
+                           is.na(Blood.cell.count..mcL.) | Blood.cell.count..mcL. == "" | Blood.cell.count..mcL. == " ",
+                           is.na(White.Blood.cell.count..thousand.per.microliter.) | White.Blood.cell.count..thousand.per.microliter. == "" | White.Blood.cell.count..thousand.per.microliter. == " " ),
+            porcentaje_ausentes = round((ausentes / (total_casos * 9)) * 100, 2)) %>%
+  arrange(porcentaje_ausentes)
+
+# El Cancer es un trastorno de herencia genética multifactorial
+# La Neuropatía óptica hereditaria de Leber  es un trastorno de herencia genética mitocondrial
+
+# 3.De las 45 variables del dataset original, se ha hecho una criba donde las ----------------------------
+# variables finales han sido 7 ya que son las que van a ser relevantes a nivel biologico
+
+data_seleccion <- data_origin %>%
+  filter(Disorder.Subclass %in% c("Cancer", "Leber's hereditary optic neuropathy")) %>%
+  select(Disorder.Subclass,Patient.Age,Gender,Genes.in.mother.s.side,
+         Paternal.gene, Blood.cell.count..mcL.,White.Blood.cell.count..thousand.per.microliter.)
+
+# 4.Contamos todos los datos los ausentes (NA + vacíos "" + espacios " ")-------------------------------
+# Este código crea la tabla tabla_ausentes tomando los datos de data_seleccion
+# y aplicando un resumen (summarise) a todas las columnas a la vez (across y
+# everything). Para cada columna (representada por el punto "."), convierte los
+# datos a texto (as.character), les quita los espacios sobrantes (trimws) y suma
+# (sum) todas las celdas que sean nulas (is.na) o que queden vacías (== ""),
+# mostrando el total de datos ausentes por variable.
+# Además se observaron las parejas de carga genética maternal y parental y se escogieronç
+# las que menos NA tenían.
+
+tabla_ausentes <- data_seleccion %>%
+  summarise(across(everything(), ~ sum(is.na(.) | trimws(as.character(.)) == "")))
+
+# 5.Este código crea la tabla limpia data_seleccion_NA a partir de data_seleccion.---------
+# Recorre todas las columnas de tipo texto (where(is.character)) usando mutate y
+# across, elimina los espacios en blanco al inicio y al final (trimws), y
+# reemplaza cualquier celda que quede vacía ("") por un valor nulo real (NA),
+# dejando intactos los demás datos.
+
+data_seleccion_NA <- data_seleccion %>%
+  mutate(across(where(is.character), ~ ifelse(trimws(.) == "", NA, .)))
+
+# 6. Limpiar el data_seleccion_NA para omitir todos los valores NA y dejar la tabla limpia
+
+data_seleccion_limpio <- data_seleccion_NA %>%
+  na.omit(df)
+
