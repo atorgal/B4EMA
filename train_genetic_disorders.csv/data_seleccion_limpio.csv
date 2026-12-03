@@ -1,0 +1,568 @@
+"","Disorder.Subclass","Patient.Age","Gender","Genes.in.mother.s.side","Paternal.gene","Blood.cell.count..mcL.","White.Blood.cell.count..thousand.per.microliter."
+"2","Cancer",11,"Male","Yes","Yes",4.720702714,4.098210272
+"3","Leber's hereditary optic neuropathy",11,"Male","Yes","No",5.073390557,8.605348391
+"4","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",5.067562176,3.49452766
+"5","Cancer",13,"Female","Yes","No",4.97053151,10.71110823
+"7","Leber's hereditary optic neuropathy",13,"Female","Yes","Yes",4.805142611,3.756223363
+"8","Leber's hereditary optic neuropathy",0,"Female","No","No",4.906732155,4.859230131
+"9","Leber's hereditary optic neuropathy",2,"Male","No","No",4.946925064,9.949412688
+"10","Cancer",12,"Male","Yes","No",5.015182839,3.480522251
+"11","Cancer",4,"Ambiguous","No","No",4.688239612,11.53108655
+"12","Leber's hereditary optic neuropathy",8,"Male","Yes","No",4.577999013,6.573181772
+"13","Leber's hereditary optic neuropathy",5,"Male","No","Yes",4.820325872,6.597991526
+"14","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.538592692,6.871440914
+"15","Leber's hereditary optic neuropathy",2,"Ambiguous","No","No",4.770420272,5.665202382
+"16","Leber's hereditary optic neuropathy",9,"Ambiguous","No","Yes",4.764356329,10.73937503
+"18","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",4.592016861,4.22706954
+"19","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","No",4.984992523,11.919157
+"21","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",4.724974696,8.30188474
+"22","Leber's hereditary optic neuropathy",14,"Female","Yes","No",4.881578126,8.472664669
+"23","Cancer",7,"Ambiguous","Yes","No",4.966874967,6.930981861
+"24","Cancer",11,"Ambiguous","No","Yes",4.248565352,12
+"25","Leber's hereditary optic neuropathy",7,"Ambiguous","No","Yes",4.76742685,8.372960238
+"26","Leber's hereditary optic neuropathy",9,"Male","No","No",4.996043997,6.250514458
+"27","Leber's hereditary optic neuropathy",13,"Male","Yes","No",4.717227963,9.300716225
+"28","Leber's hereditary optic neuropathy",11,"Ambiguous","No","Yes",5.13561633,8.111891092
+"29","Leber's hereditary optic neuropathy",12,"Female","Yes","No",4.691078192,4.831077025
+"30","Leber's hereditary optic neuropathy",13,"Female","No","Yes",5.1689723,5.852818305
+"31","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.768583712,7.954577211
+"32","Leber's hereditary optic neuropathy",10,"Male","Yes","Yes",4.81574512,10.89133478
+"33","Leber's hereditary optic neuropathy",3,"Female","Yes","No",4.916924268,12
+"34","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",4.869457417,8.343936036
+"35","Leber's hereditary optic neuropathy",2,"Female","No","No",5.004696577,7.76244497
+"36","Leber's hereditary optic neuropathy",10,"Female","Yes","No",4.540196752,8.425137963
+"38","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",4.531561861,5.75401264
+"39","Cancer",9,"Ambiguous","Yes","No",4.783237712,8.819537755
+"40","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",4.927525293,11.01164224
+"41","Leber's hereditary optic neuropathy",10,"Male","Yes","Yes",4.960807939,7.471784173
+"42","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",4.833054896,10.65540282
+"43","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.954557021,11.32811753
+"44","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",4.892507603,4.994750076
+"46","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",4.834467872,8.801229917
+"48","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",5.146183127,6.344794264
+"49","Leber's hereditary optic neuropathy",14,"Male","No","No",4.807099542,9.081156054
+"50","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",4.91162221,7.240728979
+"52","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",5.062175372,6.188153363
+"53","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",5.183625184,7.823234798
+"54","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.934543906,9.170634893
+"55","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",5.054498812,3.808129918
+"56","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",5.076276557,3.48770112
+"57","Leber's hereditary optic neuropathy",3,"Male","Yes","No",5.036433869,9.816907995
+"58","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",5.372238135,3
+"59","Leber's hereditary optic neuropathy",0,"Female","Yes","No",4.87294814,8.406500574
+"60","Leber's hereditary optic neuropathy",5,"Male","No","Yes",5.237331292,12
+"61","Leber's hereditary optic neuropathy",8,"Male","No","Yes",4.946097546,7.259305123
+"62","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",5.149645826,8.448100713
+"63","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",4.333408805,3.371806254
+"65","Leber's hereditary optic neuropathy",5,"Ambiguous","No","Yes",4.920868964,4.604154655
+"66","Leber's hereditary optic neuropathy",0,"Female","Yes","No",4.854002599,4.552102823
+"67","Leber's hereditary optic neuropathy",12,"Male","Yes","Yes",4.702017865,3
+"68","Cancer",9,"Male","No","No",4.71797437,6.827543099
+"69","Leber's hereditary optic neuropathy",6,"Ambiguous","No","Yes",5.070806838,11.17208171
+"70","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",4.884027437,7.402143711
+"71","Leber's hereditary optic neuropathy",5,"Ambiguous","No","Yes",4.908258889,11.97679483
+"72","Cancer",0,"Ambiguous","No","No",4.84401649,8.20001373
+"73","Cancer",4,"Male","Yes","No",4.970892155,3
+"74","Cancer",8,"Male","No","No",4.71115643,10.45641602
+"75","Leber's hereditary optic neuropathy",9,"Ambiguous","No","No",4.826921878,11.42419369
+"77","Leber's hereditary optic neuropathy",7,"Male","Yes","Yes",5.006843021,4.970661504
+"78","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","Yes",4.804503601,4.250852901
+"79","Leber's hereditary optic neuropathy",13,"Male","Yes","Yes",5.06228574,9.38559871
+"80","Cancer",13,"Ambiguous","No","No",4.907850504,10.03902669
+"81","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","No",4.858479789,5.068466423
+"82","Leber's hereditary optic neuropathy",0,"Male","Yes","No",5.119576046,9.591475538
+"83","Cancer",4,"Male","No","No",4.558918172,7.021914003
+"84","Cancer",1,"Male","No","No",4.641212709,12
+"86","Leber's hereditary optic neuropathy",9,"Ambiguous","No","No",4.64070812,5.161862556
+"88","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","No",4.782009045,10.29650097
+"89","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",4.777374749,8.741869192
+"90","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.906546675,3.587886074
+"91","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",4.719878085,7.988019451
+"92","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","No",4.845721364,8.804377895
+"94","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",4.838411678,7.421543436
+"96","Leber's hereditary optic neuropathy",10,"Female","Yes","No",5.068058478,4.250309966
+"97","Leber's hereditary optic neuropathy",7,"Ambiguous","No","No",5.130717781,10.16652739
+"99","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.903504484,7.791139917
+"100","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","No",4.848282953,9.300227292
+"102","Cancer",11,"Ambiguous","No","No",4.861117562,12
+"104","Leber's hereditary optic neuropathy",8,"Male","No","Yes",5.01464085,3.149217494
+"107","Leber's hereditary optic neuropathy",13,"Ambiguous","No","No",5.00620914,9.491359121
+"108","Cancer",14,"Ambiguous","Yes","No",4.719010829,11.29832626
+"109","Cancer",8,"Male","Yes","No",4.701414162,5.948224137
+"110","Leber's hereditary optic neuropathy",13,"Ambiguous","No","Yes",5.134642583,3
+"111","Leber's hereditary optic neuropathy",5,"Female","No","Yes",5.065577965,3.554375523
+"112","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",4.952676161,4.707556011
+"114","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",5.240215302,5.459922654
+"115","Cancer",14,"Male","No","No",4.911216488,6.036127336
+"116","Leber's hereditary optic neuropathy",7,"Male","Yes","Yes",4.952321107,8.795368064
+"117","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.880846516,10.2935035
+"118","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","No",4.996468178,8.883285877
+"119","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",4.624889151,3
+"120","Leber's hereditary optic neuropathy",0,"Female","Yes","No",4.592623339,4.542211681
+"121","Leber's hereditary optic neuropathy",10,"Male","No","Yes",5.088336132,8.399934746
+"122","Cancer",10,"Male","No","Yes",5.075422009,4.642434801
+"123","Leber's hereditary optic neuropathy",4,"Ambiguous","No","No",5.138053102,10.50811908
+"124","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",4.5374291,8.154476658
+"126","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",4.774275258,8.087434973
+"127","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",5.062001546,6.673347352
+"129","Leber's hereditary optic neuropathy",13,"Female","Yes","Yes",5.07649642,12
+"130","Leber's hereditary optic neuropathy",6,"Male","No","Yes",5.02307896,7.767822203
+"131","Leber's hereditary optic neuropathy",5,"Male","No","Yes",4.911967453,5.387630731
+"133","Leber's hereditary optic neuropathy",14,"Female","Yes","Yes",4.928100192,10.22450127
+"134","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",5.094536748,4.26177405
+"135","Leber's hereditary optic neuropathy",8,"Female","Yes","No",4.965666856,5.382106293
+"136","Leber's hereditary optic neuropathy",3,"Male","Yes","No",4.786670156,7.002307749
+"137","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.976528493,4.204607191
+"139","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.773418096,4.5269803
+"140","Leber's hereditary optic neuropathy",2,"Male","Yes","No",4.869384799,4.604383502
+"142","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",4.858099781,7.379317436
+"143","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.660202377,3.018164235
+"144","Leber's hereditary optic neuropathy",9,"Male","Yes","Yes",4.847851484,4.457930735
+"145","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.737447629,10.91434342
+"146","Cancer",13,"Female","No","No",4.858860924,12
+"147","Leber's hereditary optic neuropathy",4,"Ambiguous","No","No",4.953571466,6.4308753
+"148","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",4.778988851,4.339812221
+"149","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.761255626,12
+"150","Leber's hereditary optic neuropathy",6,"Female","Yes","Yes",4.40830676,8.705656319
+"151","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",4.723033664,3
+"152","Leber's hereditary optic neuropathy",10,"Male","Yes","Yes",5.017082313,10.01935764
+"153","Leber's hereditary optic neuropathy",9,"Male","Yes","No",5.264523734,12
+"154","Leber's hereditary optic neuropathy",13,"Male","Yes","No",4.891326658,9.522175274
+"155","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","No",5.02704945,9.008076093
+"157","Leber's hereditary optic neuropathy",13,"Male","Yes","No",5.130896538,11.73570401
+"160","Leber's hereditary optic neuropathy",13,"Male","Yes","Yes",4.773173089,5.763504952
+"162","Leber's hereditary optic neuropathy",1,"Male","Yes","No",4.550052523,10.11530113
+"163","Leber's hereditary optic neuropathy",9,"Male","Yes","Yes",4.834550467,8.409206971
+"165","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",4.826588048,6.980994707
+"166","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.944180059,3
+"167","Leber's hereditary optic neuropathy",4,"Ambiguous","Yes","Yes",4.771769755,8.757513583
+"168","Leber's hereditary optic neuropathy",4,"Ambiguous","No","Yes",5.054217771,8.801259571
+"169","Cancer",9,"Male","No","No",4.922453208,9.420113556
+"170","Leber's hereditary optic neuropathy",8,"Ambiguous","No","Yes",4.869627942,9.378799549
+"171","Cancer",8,"Female","Yes","No",5.180112932,7.227380804
+"172","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",4.728861596,9.981050202
+"173","Leber's hereditary optic neuropathy",5,"Ambiguous","No","Yes",4.746783417,8.554091068
+"174","Leber's hereditary optic neuropathy",9,"Male","Yes","No",4.857479384,4.529178328
+"175","Leber's hereditary optic neuropathy",6,"Female","No","Yes",5.203061521,6.540586321
+"177","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",4.720149771,6.274891332
+"179","Cancer",8,"Female","No","No",4.645655774,10.99423027
+"180","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.927365955,11.0234847
+"181","Leber's hereditary optic neuropathy",0,"Male","No","Yes",4.697968374,7.419901772
+"183","Leber's hereditary optic neuropathy",3,"Male","No","No",4.737603626,8.631602569
+"184","Leber's hereditary optic neuropathy",6,"Male","Yes","No",4.89764416,7.726219328
+"185","Leber's hereditary optic neuropathy",10,"Male","No","No",4.745772535,7.700414315
+"186","Leber's hereditary optic neuropathy",14,"Female","No","Yes",4.811355669,8.587886262
+"188","Leber's hereditary optic neuropathy",12,"Female","Yes","Yes",5.055607735,5.739243432
+"189","Leber's hereditary optic neuropathy",9,"Ambiguous","No","Yes",5.185337668,7.700322266
+"190","Leber's hereditary optic neuropathy",4,"Male","No","Yes",4.866309052,3
+"191","Leber's hereditary optic neuropathy",5,"Male","Yes","No",4.757072443,7.769458718
+"192","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","Yes",4.933528226,11.8416431
+"193","Leber's hereditary optic neuropathy",14,"Male","No","No",4.824961444,7.429214233
+"194","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",4.59491006,11.41112256
+"195","Leber's hereditary optic neuropathy",13,"Ambiguous","No","No",4.704356989,6.335974323
+"196","Cancer",4,"Female","No","No",4.90664912,4.584742977
+"198","Leber's hereditary optic neuropathy",9,"Male","Yes","Yes",4.651917023,5.74124249
+"199","Leber's hereditary optic neuropathy",9,"Female","Yes","No",5.019383109,8.84911353
+"200","Leber's hereditary optic neuropathy",5,"Male","Yes","No",4.676851044,3.646444086
+"201","Cancer",11,"Female","No","No",4.745926857,8.526050677
+"202","Leber's hereditary optic neuropathy",5,"Male","No","Yes",5.048400737,3.918339207
+"207","Leber's hereditary optic neuropathy",11,"Female","Yes","No",5.283485783,9.575239372
+"208","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.711757713,6.758314564
+"209","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",5.123707937,5.580841748
+"210","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","Yes",4.614204917,5.373077618
+"211","Leber's hereditary optic neuropathy",12,"Female","Yes","No",5.007621931,12
+"212","Leber's hereditary optic neuropathy",1,"Female","Yes","Yes",4.992118077,12
+"213","Cancer",12,"Ambiguous","No","No",4.595422497,5.832947479
+"214","Cancer",3,"Female","Yes","No",4.811840777,5.969281839
+"216","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",5.238618246,8.872220532
+"217","Leber's hereditary optic neuropathy",4,"Ambiguous","No","Yes",5.176847366,4.271309258
+"218","Leber's hereditary optic neuropathy",10,"Female","No","No",4.761597515,3.338014228
+"219","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.86607796,6.136778741
+"220","Cancer",6,"Ambiguous","No","No",4.886117016,3
+"221","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",4.772601903,6.659757491
+"222","Leber's hereditary optic neuropathy",10,"Female","No","No",4.773170411,12
+"226","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",4.94471156,10.58026987
+"228","Leber's hereditary optic neuropathy",4,"Male","Yes","Yes",4.937581951,10.46238324
+"229","Leber's hereditary optic neuropathy",11,"Female","Yes","Yes",4.556124348,4.803137287
+"230","Leber's hereditary optic neuropathy",3,"Male","No","Yes",4.734926304,5.394706084
+"232","Leber's hereditary optic neuropathy",4,"Male","Yes","Yes",5.018257822,6.522742102
+"234","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",4.757495376,11.8848128
+"235","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",5.167796527,3
+"236","Leber's hereditary optic neuropathy",4,"Male","Yes","Yes",5.028591374,7.219905668
+"237","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.887832695,7.827843162
+"238","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",5.047750579,8.96499706
+"240","Leber's hereditary optic neuropathy",14,"Male","Yes","No",4.779014211,7.90602448
+"241","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",5.092206776,6.607415368
+"242","Leber's hereditary optic neuropathy",7,"Ambiguous","No","Yes",5.020984946,9.412674068
+"243","Leber's hereditary optic neuropathy",10,"Ambiguous","No","Yes",4.865396075,6.908423151
+"244","Cancer",5,"Female","No","No",4.918606848,7.357842123
+"245","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","Yes",4.647123644,8.175244576
+"246","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.921227374,7.603588815
+"250","Cancer",4,"Ambiguous","No","No",4.716531307,9.694821363
+"251","Cancer",2,"Female","No","Yes",5.218905522,9.065779428
+"252","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.876878444,6.57525568
+"253","Leber's hereditary optic neuropathy",9,"Male","Yes","Yes",4.809314885,8.155536135
+"254","Leber's hereditary optic neuropathy",7,"Female","Yes","No",4.610128187,10.24410045
+"255","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",5.08685479,7.52612347
+"256","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.693834379,9.786761655
+"257","Cancer",12,"Female","Yes","No",4.964361936,4.119685701
+"258","Leber's hereditary optic neuropathy",3,"Female","No","Yes",4.689822016,12
+"259","Leber's hereditary optic neuropathy",3,"Female","Yes","No",4.555224326,11.02528086
+"260","Cancer",6,"Female","No","No",4.89149577,11.05822434
+"261","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.657823878,12
+"262","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",4.839812708,7.57873496
+"265","Leber's hereditary optic neuropathy",7,"Female","Yes","No",4.875903098,8.334896801
+"266","Leber's hereditary optic neuropathy",3,"Female","Yes","Yes",5.355106467,8.937655249
+"267","Leber's hereditary optic neuropathy",11,"Female","No","Yes",4.951765732,9.234723878
+"268","Leber's hereditary optic neuropathy",3,"Female","No","Yes",4.773452876,5.073409625
+"269","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","Yes",4.743299231,11.10723132
+"270","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.492705209,9.883382833
+"271","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","Yes",4.881783278,6.825846377
+"272","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",4.91572179,5.790307832
+"274","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","Yes",5.021198916,3.758946764
+"275","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","No",4.828276174,4.560955613
+"276","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","No",5.112282673,12
+"277","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.631954604,6.491698902
+"278","Leber's hereditary optic neuropathy",7,"Ambiguous","No","No",5.117616074,11.99929293
+"279","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","Yes",4.941719557,10.17872809
+"280","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",4.993535573,11.0292098
+"281","Leber's hereditary optic neuropathy",7,"Male","No","Yes",4.868457192,6.430546105
+"282","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",4.89876783,3
+"284","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","No",5.037795846,10.7106784
+"285","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",5.042385661,3
+"286","Leber's hereditary optic neuropathy",12,"Male","Yes","Yes",4.892999648,7.762118506
+"288","Leber's hereditary optic neuropathy",5,"Male","Yes","No",4.612837947,10.30551964
+"289","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.927986774,7.261786712
+"290","Leber's hereditary optic neuropathy",1,"Female","Yes","Yes",4.807715452,8.592404514
+"292","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",4.732150824,5.872947914
+"295","Leber's hereditary optic neuropathy",8,"Ambiguous","No","No",4.977073991,7.15216695
+"296","Leber's hereditary optic neuropathy",12,"Female","Yes","No",5.105845465,5.586288106
+"297","Cancer",13,"Female","No","No",4.613010711,6.96953884
+"298","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",4.915644751,10.12813352
+"300","Leber's hereditary optic neuropathy",0,"Ambiguous","No","Yes",4.651113444,8.308620742
+"301","Leber's hereditary optic neuropathy",12,"Female","No","No",4.837561958,6.810351255
+"302","Cancer",4,"Ambiguous","No","No",4.782803931,5.702750339
+"303","Leber's hereditary optic neuropathy",10,"Female","Yes","No",4.986319372,6.191690857
+"304","Cancer",5,"Male","Yes","No",4.960663667,3
+"305","Leber's hereditary optic neuropathy",2,"Ambiguous","No","Yes",4.89323729,5.296880253
+"306","Leber's hereditary optic neuropathy",0,"Male","No","Yes",5.052380651,11.48689472
+"307","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",4.951064481,6.034206211
+"308","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",4.752261428,5.49340364
+"309","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","No",5.02527876,6.431857264
+"310","Leber's hereditary optic neuropathy",0,"Ambiguous","No","No",5.032100279,7.242334362
+"311","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.86990568,11.49208195
+"312","Leber's hereditary optic neuropathy",1,"Male","No","Yes",4.837693765,4.156480558
+"313","Leber's hereditary optic neuropathy",6,"Female","Yes","Yes",4.64006163,11.98199584
+"314","Leber's hereditary optic neuropathy",0,"Male","Yes","No",5.256591025,11.04890332
+"315","Leber's hereditary optic neuropathy",0,"Female","Yes","No",5.395752703,7.873287358
+"318","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",5.217079857,3.469609802
+"319","Leber's hereditary optic neuropathy",6,"Male","No","Yes",4.638167285,9.398573674
+"321","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",5.027313698,5.613094617
+"322","Leber's hereditary optic neuropathy",11,"Ambiguous","No","No",4.651217808,9.945900946
+"323","Leber's hereditary optic neuropathy",1,"Ambiguous","No","No",4.781731383,5.867844522
+"325","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","No",4.842350733,7.234916863
+"326","Cancer",3,"Female","No","No",5.067802057,4.406132828
+"327","Leber's hereditary optic neuropathy",12,"Ambiguous","Yes","Yes",4.675829085,6.223516353
+"328","Leber's hereditary optic neuropathy",10,"Male","Yes","No",5.230131802,7.518685048
+"329","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",5.336556379,9.834373731
+"330","Leber's hereditary optic neuropathy",11,"Female","No","No",4.801584295,3.269204546
+"331","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","No",4.783117138,12
+"333","Leber's hereditary optic neuropathy",1,"Female","Yes","No",4.721824212,6.006241587
+"334","Leber's hereditary optic neuropathy",9,"Ambiguous","No","No",4.876205974,8.191660998
+"335","Leber's hereditary optic neuropathy",4,"Female","Yes","No",4.669391308,6.794408822
+"337","Cancer",14,"Male","No","Yes",4.872410784,6.040177602
+"338","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.485831926,7.371566052
+"340","Leber's hereditary optic neuropathy",0,"Male","Yes","No",5.128771331,5.2379789
+"341","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.760868741,3
+"342","Leber's hereditary optic neuropathy",7,"Female","Yes","No",5.144760408,9.947406204
+"343","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",4.919187351,4.791090356
+"344","Leber's hereditary optic neuropathy",0,"Male","Yes","No",4.899548346,9.058584817
+"346","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","Yes",5.039878395,7.075628218
+"348","Leber's hereditary optic neuropathy",8,"Male","Yes","No",4.908882669,6.560732417
+"350","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.686979404,5.702935999
+"351","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.796053858,11.96099333
+"352","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",4.791414049,3
+"353","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",5.078933479,8.433843436
+"356","Leber's hereditary optic neuropathy",8,"Female","Yes","Yes",4.939445133,8.108390781
+"357","Cancer",8,"Ambiguous","No","No",4.677994002,12
+"358","Cancer",14,"Female","No","No",4.895365946,4.666679412
+"359","Cancer",8,"Ambiguous","No","No",4.897749709,11.33040855
+"360","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",4.687228959,7.307621775
+"362","Leber's hereditary optic neuropathy",3,"Male","Yes","No",5.051092787,9.515621925
+"363","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",5.041637509,7.29912735
+"364","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",4.851286739,5.562334357
+"366","Leber's hereditary optic neuropathy",6,"Female","No","No",5.073315548,10.21411304
+"367","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","Yes",5.297129105,5.252669626
+"368","Cancer",12,"Male","No","No",4.798805696,8.572783316
+"369","Leber's hereditary optic neuropathy",10,"Ambiguous","No","No",4.742529922,8.310461947
+"371","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","No",4.862613913,9.824031079
+"372","Leber's hereditary optic neuropathy",7,"Female","Yes","No",5.062520169,3.80269444
+"373","Leber's hereditary optic neuropathy",13,"Female","Yes","Yes",4.900033684,8.789268695
+"374","Leber's hereditary optic neuropathy",2,"Female","Yes","No",5.066324797,4.689348861
+"375","Leber's hereditary optic neuropathy",4,"Male","Yes","Yes",4.742636535,8.347904318
+"377","Leber's hereditary optic neuropathy",4,"Ambiguous","Yes","No",4.724908401,8.697721676
+"378","Leber's hereditary optic neuropathy",13,"Ambiguous","No","Yes",5.176943204,8.254384408
+"379","Cancer",14,"Male","Yes","Yes",4.880734763,4.213453524
+"380","Leber's hereditary optic neuropathy",9,"Female","Yes","Yes",5.04333049,5.743706634
+"381","Leber's hereditary optic neuropathy",6,"Female","Yes","Yes",4.827030405,4.156811837
+"382","Leber's hereditary optic neuropathy",14,"Female","No","No",4.520073658,6.715491043
+"384","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.970262458,6.781513973
+"385","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",4.964275017,10.75951991
+"386","Leber's hereditary optic neuropathy",6,"Female","No","No",4.962429575,3
+"387","Leber's hereditary optic neuropathy",5,"Female","Yes","Yes",4.852525072,8.930759593
+"388","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.974413179,5.909569577
+"389","Leber's hereditary optic neuropathy",1,"Male","Yes","No",4.931204066,8.948650577
+"391","Leber's hereditary optic neuropathy",8,"Female","Yes","Yes",4.956153063,10.89226245
+"392","Leber's hereditary optic neuropathy",4,"Male","Yes","No",4.778649667,6.173880081
+"393","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",4.759690016,12
+"394","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",4.83966402,5.962026769
+"395","Cancer",4,"Ambiguous","No","No",4.890530845,9.116900647
+"396","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",4.956874353,11.16099866
+"397","Cancer",13,"Female","No","No",4.927348787,6.387854824
+"399","Leber's hereditary optic neuropathy",13,"Female","Yes","Yes",4.695204452,9.700096991
+"402","Cancer",7,"Ambiguous","Yes","No",4.843636178,10.1776367
+"404","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.81445212,4.541316221
+"405","Leber's hereditary optic neuropathy",5,"Female","Yes","No",4.7233263,8.975329575
+"406","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",5.050856648,10.88697387
+"407","Leber's hereditary optic neuropathy",11,"Male","Yes","Yes",5.073665968,10.25998307
+"408","Leber's hereditary optic neuropathy",11,"Female","Yes","Yes",4.881784652,6.971839452
+"411","Leber's hereditary optic neuropathy",13,"Male","No","Yes",4.752517973,9.110460893
+"412","Leber's hereditary optic neuropathy",5,"Female","Yes","Yes",5.279944094,7.668076725
+"413","Leber's hereditary optic neuropathy",12,"Ambiguous","Yes","Yes",5.152279743,8.368676426
+"414","Leber's hereditary optic neuropathy",7,"Female","No","Yes",4.855643817,8.128074057
+"415","Leber's hereditary optic neuropathy",9,"Female","No","Yes",5.019832274,10.50502303
+"417","Leber's hereditary optic neuropathy",13,"Male","Yes","No",5.079321775,3.457896978
+"418","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.999373272,5.810865628
+"419","Leber's hereditary optic neuropathy",0,"Male","Yes","No",5.068696139,3
+"420","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.809760352,7.261429309
+"421","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","No",4.9441625,3.026556871
+"422","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","No",4.644260046,5.730353897
+"423","Leber's hereditary optic neuropathy",5,"Female","Yes","No",4.788155582,3
+"424","Leber's hereditary optic neuropathy",10,"Male","Yes","Yes",4.83106657,5.3837074
+"425","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.673210333,7.300543393
+"426","Leber's hereditary optic neuropathy",8,"Female","Yes","Yes",4.89899944,5.030584345
+"427","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","No",4.817809382,5.903647694
+"428","Leber's hereditary optic neuropathy",2,"Male","No","Yes",5.066717797,5.890292128
+"429","Leber's hereditary optic neuropathy",14,"Female","Yes","No",5.025997235,5.43086929
+"430","Leber's hereditary optic neuropathy",2,"Ambiguous","No","Yes",4.726746525,7.886538231
+"432","Leber's hereditary optic neuropathy",11,"Female","No","No",4.92530254,3.378523091
+"434","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",4.638935639,9.469188612
+"435","Cancer",9,"Ambiguous","No","No",5.214376836,9.240248581
+"436","Leber's hereditary optic neuropathy",1,"Female","No","Yes",4.807104618,9.350624332
+"437","Leber's hereditary optic neuropathy",14,"Female","Yes","Yes",4.992708305,7.542295326
+"438","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.947233206,9.848844851
+"439","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","No",4.957076381,7.536824989
+"440","Leber's hereditary optic neuropathy",2,"Ambiguous","Yes","Yes",4.830238809,6.712635063
+"441","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","Yes",4.988224548,6.446667291
+"444","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.915412892,12
+"446","Cancer",2,"Male","No","No",4.972346229,8.352045897
+"448","Leber's hereditary optic neuropathy",12,"Female","Yes","No",4.963091579,5.530700567
+"449","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",5.044736315,8.618385686
+"450","Leber's hereditary optic neuropathy",10,"Male","Yes","No",5.409730702,6.332442055
+"452","Leber's hereditary optic neuropathy",2,"Male","Yes","No",5.179100188,8.734946272
+"453","Leber's hereditary optic neuropathy",12,"Male","No","Yes",4.752209952,10.10807033
+"454","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","No",5.213273756,5.163581694
+"455","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.565923312,3
+"456","Leber's hereditary optic neuropathy",4,"Male","Yes","No",4.866955442,12
+"457","Cancer",10,"Male","No","No",4.537135619,6.132805971
+"458","Leber's hereditary optic neuropathy",7,"Female","No","No",5.202232094,4.190892225
+"459","Leber's hereditary optic neuropathy",14,"Male","Yes","No",4.979040817,6.028454109
+"460","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","Yes",4.921876404,4.871726649
+"461","Leber's hereditary optic neuropathy",7,"Ambiguous","No","Yes",4.970700133,3
+"462","Cancer",4,"Female","Yes","No",5.100487764,8.293130112
+"464","Leber's hereditary optic neuropathy",11,"Ambiguous","No","Yes",4.845064591,7.071176548
+"467","Leber's hereditary optic neuropathy",12,"Female","Yes","Yes",4.942633668,3.963167122
+"468","Leber's hereditary optic neuropathy",2,"Female","No","Yes",4.630895167,7.100781086
+"469","Leber's hereditary optic neuropathy",7,"Male","Yes","No",4.826474667,9.1229391
+"471","Cancer",2,"Ambiguous","No","Yes",4.808108373,6.470661174
+"472","Cancer",3,"Female","Yes","No",4.754357293,10.95235385
+"473","Leber's hereditary optic neuropathy",1,"Female","Yes","Yes",5.116217121,7.314364962
+"474","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",5.251657899,4.991155727
+"475","Leber's hereditary optic neuropathy",12,"Female","Yes","Yes",4.7535905,10.69285868
+"476","Cancer",8,"Female","No","No",5.177070036,3.401958435
+"477","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.89999415,8.1692023
+"478","Leber's hereditary optic neuropathy",8,"Ambiguous","No","No",4.897481563,7.242335686
+"479","Leber's hereditary optic neuropathy",12,"Male","Yes","Yes",5.185580818,12
+"480","Leber's hereditary optic neuropathy",14,"Male","Yes","No",4.756413658,3
+"482","Leber's hereditary optic neuropathy",11,"Ambiguous","No","Yes",4.819630189,4.077057245
+"483","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","No",4.869897031,6.541173614
+"485","Cancer",2,"Female","No","No",4.863831522,5.240451889
+"486","Leber's hereditary optic neuropathy",7,"Female","No","No",4.77048737,7.518319618
+"487","Cancer",4,"Female","No","Yes",4.830369082,11.79664037
+"488","Cancer",2,"Ambiguous","No","No",4.902305824,7.232467591
+"489","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","No",4.877216051,6.976614892
+"490","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","No",4.749751608,10.36305091
+"491","Leber's hereditary optic neuropathy",4,"Male","No","No",5.190046808,11.72114071
+"492","Leber's hereditary optic neuropathy",1,"Male","Yes","Yes",4.75333566,7.221704507
+"493","Leber's hereditary optic neuropathy",2,"Ambiguous","No","Yes",4.73689704,5.541228173
+"494","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",4.754946995,12
+"495","Leber's hereditary optic neuropathy",8,"Female","Yes","No",4.827160717,8.39274545
+"496","Leber's hereditary optic neuropathy",4,"Male","Yes","No",4.582490837,9.844869189
+"497","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.837019303,10.98448902
+"498","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.773556966,10.98895152
+"499","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",4.728035086,8.575671284
+"500","Cancer",6,"Female","No","No",4.989307859,7.401852171
+"501","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.998886834,6.873225972
+"502","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",4.72275631,6.745468856
+"503","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.438616001,9.934917695
+"504","Leber's hereditary optic neuropathy",8,"Female","Yes","Yes",4.862534283,9.442204596
+"505","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","Yes",5.379336047,8.764875845
+"507","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","No",4.725756401,10.98957339
+"508","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.891717423,7.443651931
+"509","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.993851124,7.714964589
+"510","Leber's hereditary optic neuropathy",8,"Female","Yes","No",4.951784537,12
+"511","Cancer",4,"Male","Yes","No",4.911961747,7.886462171
+"512","Leber's hereditary optic neuropathy",12,"Ambiguous","Yes","No",4.914519456,3
+"513","Cancer",9,"Female","Yes","No",5.028183452,7.745894246
+"514","Cancer",4,"Ambiguous","No","Yes",5.129577133,7.120020266
+"515","Leber's hereditary optic neuropathy",5,"Male","Yes","Yes",4.987189461,6.574576108
+"517","Leber's hereditary optic neuropathy",6,"Female","Yes","No",4.890041587,9.356055568
+"518","Leber's hereditary optic neuropathy",0,"Ambiguous","Yes","Yes",4.985022446,12
+"520","Leber's hereditary optic neuropathy",14,"Ambiguous","No","Yes",5.135837784,5.360981609
+"521","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",5.167672524,11.13648507
+"522","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.936388578,6.988434132
+"524","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",5.172578021,7.544764206
+"526","Leber's hereditary optic neuropathy",10,"Male","Yes","No",4.871077813,10.97936486
+"528","Leber's hereditary optic neuropathy",2,"Male","Yes","No",4.865976631,10.71420103
+"529","Leber's hereditary optic neuropathy",7,"Male","Yes","No",4.943184512,4.209316214
+"530","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",5.363619743,11.22041302
+"531","Leber's hereditary optic neuropathy",5,"Male","No","Yes",4.570786875,4.684568211
+"532","Leber's hereditary optic neuropathy",13,"Male","Yes","Yes",5.042470325,8.079756282
+"533","Leber's hereditary optic neuropathy",14,"Female","Yes","No",4.821110212,4.253922538
+"534","Cancer",2,"Ambiguous","Yes","No",4.962009377,11.35769839
+"535","Cancer",5,"Ambiguous","No","Yes",5.124002814,7.62719218
+"537","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",5.049493367,3.85809816
+"539","Cancer",7,"Ambiguous","No","No",4.648778627,6.77601907
+"540","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",5.07034604,3
+"541","Cancer",8,"Ambiguous","No","No",4.882328172,8.842868597
+"542","Leber's hereditary optic neuropathy",6,"Ambiguous","No","No",5.060307116,10.71946171
+"543","Leber's hereditary optic neuropathy",3,"Male","Yes","No",5.323238055,9.953764011
+"544","Leber's hereditary optic neuropathy",3,"Female","Yes","Yes",4.616210556,11.04752718
+"545","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","Yes",4.764240644,5.98239009
+"546","Leber's hereditary optic neuropathy",13,"Female","Yes","No",5.052923391,8.909875377
+"547","Leber's hereditary optic neuropathy",0,"Male","No","Yes",5.116937804,10.14889334
+"549","Leber's hereditary optic neuropathy",6,"Female","No","Yes",4.800874136,3
+"550","Cancer",6,"Male","No","No",4.933441589,11.52839079
+"552","Cancer",10,"Male","No","No",5.215439723,10.25745597
+"553","Leber's hereditary optic neuropathy",12,"Female","Yes","Yes",4.749932652,9.8125785
+"555","Cancer",6,"Ambiguous","Yes","No",5.094591326,7.580933906
+"557","Leber's hereditary optic neuropathy",10,"Male","No","Yes",4.679566566,7.028920827
+"558","Leber's hereditary optic neuropathy",8,"Female","Yes","No",4.951191225,3.317860466
+"559","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","Yes",4.850453208,8.257230407
+"560","Cancer",13,"Ambiguous","No","Yes",4.809327496,4.094854605
+"561","Leber's hereditary optic neuropathy",3,"Ambiguous","No","No",5.068660441,6.041773829
+"563","Leber's hereditary optic neuropathy",12,"Male","Yes","No",4.985879353,9.027945806
+"565","Leber's hereditary optic neuropathy",12,"Male","Yes","No",4.630567365,11.48222019
+"566","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",5.314417355,11.29400495
+"567","Leber's hereditary optic neuropathy",8,"Male","Yes","No",4.979895621,7.04039185
+"568","Leber's hereditary optic neuropathy",0,"Male","Yes","Yes",4.806422993,12
+"570","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",5.117888252,3
+"572","Leber's hereditary optic neuropathy",12,"Female","Yes","Yes",5.056910966,8.736340157
+"574","Leber's hereditary optic neuropathy",11,"Male","No","No",4.87897076,3
+"576","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","No",4.857060563,8.241909568
+"577","Leber's hereditary optic neuropathy",9,"Ambiguous","Yes","Yes",4.993026647,8.204276205
+"578","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","No",5.312159107,9.354631151
+"579","Leber's hereditary optic neuropathy",2,"Female","Yes","No",5.039738004,7.447737366
+"581","Leber's hereditary optic neuropathy",7,"Male","Yes","No",4.965023457,5.354909167
+"582","Leber's hereditary optic neuropathy",0,"Male","No","No",4.708568151,6.680944683
+"583","Cancer",14,"Male","No","No",5.175022808,12
+"584","Cancer",3,"Female","Yes","No",4.801394143,5.950448703
+"585","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",4.923889089,8.529919276
+"586","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",4.813725342,8.370428301
+"587","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",5.00907553,7.040838907
+"588","Leber's hereditary optic neuropathy",4,"Male","Yes","No",4.920219945,3.441394982
+"589","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","No",5.318554653,3
+"590","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","No",4.898630529,6.987125018
+"591","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",5.105426053,7.832389454
+"592","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",4.750104668,5.288290065
+"593","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","Yes",4.812107437,6.590977126
+"594","Leber's hereditary optic neuropathy",3,"Female","Yes","Yes",5.11759461,4.517775232
+"595","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","No",4.739224565,6.834017814
+"596","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.855807098,3.424908009
+"597","Leber's hereditary optic neuropathy",14,"Female","Yes","Yes",5.108736098,9.842175475
+"598","Leber's hereditary optic neuropathy",5,"Female","Yes","Yes",4.852768073,10.31883344
+"599","Leber's hereditary optic neuropathy",1,"Female","Yes","Yes",4.891933936,3
+"600","Leber's hereditary optic neuropathy",3,"Male","No","No",4.911830961,3.179759404
+"601","Leber's hereditary optic neuropathy",13,"Ambiguous","No","Yes",4.793949459,5.706069879
+"602","Leber's hereditary optic neuropathy",6,"Male","Yes","Yes",5.095891838,8.519502483
+"603","Leber's hereditary optic neuropathy",10,"Female","Yes","No",4.9711724,9.205328872
+"604","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","No",4.650941935,3
+"605","Cancer",4,"Ambiguous","No","Yes",4.894295146,12
+"606","Leber's hereditary optic neuropathy",8,"Male","Yes","Yes",5.035475441,3
+"607","Leber's hereditary optic neuropathy",7,"Male","Yes","No",4.787798763,3.45281549
+"609","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",4.94288033,9.911695261
+"610","Leber's hereditary optic neuropathy",8,"Ambiguous","No","No",5.020089704,4.941416785
+"611","Cancer",0,"Male","No","No",4.907808537,6.521732262
+"612","Leber's hereditary optic neuropathy",14,"Male","Yes","No",4.80276871,8.353199904
+"613","Cancer",7,"Ambiguous","No","No",4.818624842,7.229331385
+"614","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.881853993,4.992430682
+"615","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",4.849160223,5.075709917
+"616","Leber's hereditary optic neuropathy",13,"Ambiguous","Yes","Yes",4.88442105,12
+"617","Leber's hereditary optic neuropathy",7,"Female","No","Yes",4.959097857,9.733613926
+"618","Leber's hereditary optic neuropathy",8,"Male","Yes","Yes",4.957489949,12
+"620","Leber's hereditary optic neuropathy",3,"Male","No","Yes",4.926986664,9.324298388
+"621","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",4.597174272,8.294737574
+"622","Leber's hereditary optic neuropathy",12,"Male","No","Yes",4.935107994,3
+"623","Leber's hereditary optic neuropathy",6,"Male","Yes","Yes",5.121056491,3
+"624","Leber's hereditary optic neuropathy",14,"Male","Yes","No",4.799787023,10.65379068
+"625","Leber's hereditary optic neuropathy",5,"Female","Yes","Yes",5.100970886,5.865189049
+"627","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","No",5.036596032,10.50358589
+"629","Cancer",10,"Male","Yes","No",4.567244796,3.538468849
+"632","Leber's hereditary optic neuropathy",6,"Ambiguous","Yes","Yes",4.546426599,4.665381725
+"633","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",5.084489709,5.22004913
+"634","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","Yes",5.009904291,3.518370727
+"635","Leber's hereditary optic neuropathy",8,"Male","No","No",5.179684318,3.184964593
+"636","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.595196826,9.949340188
+"638","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.729598535,9.506661697
+"639","Leber's hereditary optic neuropathy",0,"Female","Yes","Yes",5.135742918,7.356235106
+"641","Cancer",3,"Male","No","No",4.805084592,3
+"643","Leber's hereditary optic neuropathy",10,"Male","Yes","Yes",4.920158442,11.06880232
+"644","Leber's hereditary optic neuropathy",13,"Female","No","Yes",4.948997253,8.324613521
+"645","Leber's hereditary optic neuropathy",5,"Female","No","Yes",4.832177631,8.497178509
+"646","Leber's hereditary optic neuropathy",4,"Male","No","Yes",4.957548569,8.160273132
+"647","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",5.126518654,12
+"648","Leber's hereditary optic neuropathy",6,"Female","Yes","No",4.921864472,12
+"649","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.582780494,7.485011858
+"650","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",5.002050628,7.807551008
+"651","Leber's hereditary optic neuropathy",11,"Female","No","Yes",5.057189288,12
+"652","Leber's hereditary optic neuropathy",9,"Male","Yes","Yes",4.503577957,3.433944161
+"653","Leber's hereditary optic neuropathy",3,"Male","No","Yes",4.9687588,4.528443835
+"654","Leber's hereditary optic neuropathy",9,"Female","Yes","No",4.581473149,11.80718136
+"655","Cancer",13,"Female","No","No",4.895474346,3
+"656","Leber's hereditary optic neuropathy",2,"Male","Yes","Yes",4.873672947,6.279914654
+"657","Leber's hereditary optic neuropathy",13,"Female","Yes","No",4.826713116,9.427039343
+"658","Leber's hereditary optic neuropathy",8,"Ambiguous","Yes","Yes",4.776567444,8.669427767
+"659","Leber's hereditary optic neuropathy",9,"Ambiguous","No","Yes",4.389130634,3.573133163
+"660","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",5.033831338,7.374148298
+"661","Leber's hereditary optic neuropathy",1,"Ambiguous","Yes","No",4.740584679,3.584117224
+"663","Leber's hereditary optic neuropathy",7,"Female","Yes","Yes",5.065087345,7.60855732
+"665","Leber's hereditary optic neuropathy",12,"Male","Yes","No",5.048724112,11.70584073
+"666","Cancer",3,"Male","No","No",4.739756262,7.242982102
+"668","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.809808491,8.831815952
+"669","Leber's hereditary optic neuropathy",6,"Female","Yes","No",4.884604386,3.95436552
+"670","Leber's hereditary optic neuropathy",3,"Ambiguous","Yes","Yes",4.587209373,7.825806059
+"671","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","Yes",4.52519858,3
+"672","Cancer",14,"Ambiguous","No","Yes",4.801451617,10.94325814
+"673","Leber's hereditary optic neuropathy",7,"Ambiguous","Yes","No",4.836723405,6.089070035
+"675","Leber's hereditary optic neuropathy",2,"Male","No","Yes",4.680738487,8.22907224
+"677","Leber's hereditary optic neuropathy",10,"Ambiguous","Yes","Yes",4.733334087,11.94914946
+"678","Cancer",12,"Male","No","No",5.030107574,11.00496573
+"679","Leber's hereditary optic neuropathy",9,"Male","No","No",4.845768112,4.865475047
+"680","Leber's hereditary optic neuropathy",9,"Male","Yes","No",5.12980332,5.548602423
+"681","Leber's hereditary optic neuropathy",14,"Male","Yes","Yes",5.057205718,9.460281241
+"682","Leber's hereditary optic neuropathy",8,"Male","Yes","Yes",5.063363546,5.845921956
+"683","Leber's hereditary optic neuropathy",10,"Ambiguous","No","Yes",4.632494667,4.883996686
+"684","Leber's hereditary optic neuropathy",11,"Ambiguous","Yes","Yes",4.723577287,4.83545765
+"686","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.933164776,5.505360874
+"687","Leber's hereditary optic neuropathy",5,"Ambiguous","Yes","No",4.731752027,10.67361211
+"689","Leber's hereditary optic neuropathy",3,"Ambiguous","No","Yes",5.078005702,5.374308747
+"690","Leber's hereditary optic neuropathy",12,"Male","No","No",4.856002717,12
+"691","Leber's hereditary optic neuropathy",10,"Female","Yes","Yes",5.030238796,7.156530924
+"692","Leber's hereditary optic neuropathy",8,"Male","Yes","Yes",4.921387197,6.284285396
+"693","Leber's hereditary optic neuropathy",4,"Female","Yes","Yes",4.697448309,3
+"694","Leber's hereditary optic neuropathy",4,"Ambiguous","Yes","No",5.091447142,7.042033475
+"695","Leber's hereditary optic neuropathy",2,"Male","No","Yes",4.535622712,3
+"696","Leber's hereditary optic neuropathy",3,"Male","Yes","Yes",4.612331562,7.294142425
+"697","Leber's hereditary optic neuropathy",2,"Female","Yes","Yes",4.824904413,12
+"698","Leber's hereditary optic neuropathy",14,"Ambiguous","Yes","Yes",5.161816635,6.106496611
+"699","Leber's hereditary optic neuropathy",11,"Female","Yes","Yes",4.799075346,9.104330775
