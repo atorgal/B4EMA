@@ -1,9 +1,0 @@
-@article{vessey1999genetic,
-  title={Genetic disorders associated with cancer predisposition and genomic instability},
-  author={Vessey, Carina J and Norbury, Christopher J and Hickson, Ian D},
-  journal={Progress in nucleic acid research and molecular biology},
-  volume={63},
-  pages={189--221},
-  year={1999},
-  publisher={Elsevier}
-}

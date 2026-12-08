@@ -1,9 +1,0 @@
-@article{santiesteban1999manifestaciones,
-  title={Manifestaciones cl{\'\i}nicas e identificaci{\'o}n molecular de pacientes con neuropat{\'\i}a {\'o}ptica hereditaria de Leber en centro de referencia nacional para la neuroftalmolog{\'\i}a en Cuba},
-  author={Santiesteban-Freixas, Rosaralis and Rodr{\'\i}guez-Hern{\'a}ndez, M and Mendoza-Santiesteban, CE and Carrero-Salgado, M and Francisco-Plasencia, M and Mendez-Larramendi, I and Vidal-Casal{\'\i}s, S and Rivero-Reyes, R and Hirano, M},
-  journal={Rev Neurol},
-  volume={29},
-  number={5},
-  pages={408--15},
-  year={1999}
-}

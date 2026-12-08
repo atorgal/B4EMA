@@ -1,5 +1,0 @@
-@article{los2012consenso,
-  title={Consenso en c{\'a}ncer hereditario entre la Sociedad Espa{\~n}ola de Oncolog{\'\i}a M{\'e}dica (SEOM) y las sociedades de atenci{\'o}n primaria (SEMFYC, SEMERGEN y SEMG)},
-  author={LOS, C{\'O}MO SE IDENTIFICAN},
-  year={2012}
-}

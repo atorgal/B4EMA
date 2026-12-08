@@ -1,9 +1,0 @@
-@article{perez2020cancer,
-  title={C{\'a}ncer hereditario: genes involucrados y diagn{\'o}stico gen{\'e}tico Hereditary cancer: participant genes and genetic diagnosis},
-  author={P{\'e}rez-Ram{\'\i}rez, Monserrat and Bonilla-Delgado, Jos{\'e} and God{\'\i}nez-Aguilar, Ricardo and Victoria-Acosta, Georgina and Palma-Lara, Icela and Palacios-Reyes, Carmen},
-  journal={Rev Hosp Jua Mex},
-  volume={87},
-  number={4},
-  pages={203--213},
-  year={2020}
-}
