@@ -1,35 +1,202 @@
 ---
-title: INDEX
-author: "Rosalía de Castro"
-date: "2026-11-26"
-output: 
-  html_document:
-    toc: TRUE
-    number_sections: TRUE
+title: "**B4. Predict the genetic disorders dataset-of genomes**"
+author: "Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín"
+date: "`r Sys.Date()`"
+output:
   github_document:
-    html_preview: FALSE
+    toc: true
+    toc_depth: 2
+    number_sections: true
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+bibliography: Referencias.bib
+link-citations: true
 ---
 
+| ![](Imagenes/Logo_UCO.png){width=20%} | Curso 2026/2027 <br><br> Asignatura: Computación, interpretación y presentación de datos en Biología | ![](Imagenes/Logo_FacCiencias.png){width=27%} |
+| :---: | :---: | :---: |
+
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
-## R Markdown
+# **Introducción**.
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+Los **trastornos genéticos** constituyen un amplio grupo de patologías
+originadas por mutaciones en el ADN o por alteraciones en el número y la
+estructura de los cromosomas. Debido a que muchas de estas afecciones
+presentan patrones de transmisión hereditaria complejos y
+manifestaciones clínicas que pueden solaparse, el estudio conjunto de
+los antecedentes familiares y los parámetros analíticos resulta
+fundamental para comprender su aparición y mejorar su diagnóstico
+temprano.
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+## Contexto y origen de los datos.
 
-```{r cars}
-summary(cars)
+Para desarrollar este proyecto, hemos empleado el dataset clínico
+***Predict the genetic disorders dataset-of-genomes***, obtenido de la
+plataforma abierta *Kaggle*. Este conjunto reúne registros demográficos,
+hereditarios, clínicos y de laboratorio de pacientes pediátricos,
+divididos originalmente en dos archivos `.csv`:
+
+- **`test_genetic_disorders.csv`**: contiene variables clínicas y de
+  identificación, pero carece de las etiquetas diagnósticas finales.
+- **`train_genetic_disorders.csv`**: incluye tanto las variables
+  explicativas como el diagnóstico real confirmado (*Genetic Disorder* y
+  *Disorder Subclass*).
+
+Teniendo en cuenta que nuestro objetivo es explorar asociaciones reales
+entre factores genéticos, clínicos y diagnósticos, **trabajamos
+exclusivamente con el conjunto de entrenamiento
+(`train_genetic_disorders.csv`)**, que cuenta originalmente con 22.083
+observaciones y 45 variables.
+
+## Enfermedades objeto de estudio.
+
+Tras analizar los registros del dataset original, aplicamos un doble
+criterio metodológico para seleccionar las patologías de estudio:
+
+1.  **Criterio de calidad de datos (menor porcentaje de valores
+    ausentes)**: seleccionamos las dos subclases diagnósticas
+    (`Disorder.Subclass`) que presentaban la menor proporción de celdas
+    vacías o valores perdidos (`NA`) en todo el dataset: el **Cáncer**
+    (4,59 % de datos ausentes) y la **Neuropatía óptica hereditaria de
+    Leber** (4,91 % de datos ausentes).
+2.  **Criterio de representatividad muestral y especificidad clínica**:
+    tras eliminar las filas incompletas, obtuvimos una muestra final de
+    **567 pacientes** (`79` con cáncer y `488` con neuropatía óptica).
+    Debido a que la categoría *"Cancer"* agrupa múltiples tipos
+    tumorales sin especificar el subtipo concreto y cuenta con un tamaño
+    muestral reducido ($n = 79$), la abordaremos mediante un análisis
+    descriptivo básico, centrando el estudio estadístico principal en la
+    **Neuropatía óptica hereditaria de Leber** ($n = 488$), que ofrece
+    mayor robustez y especificidad biológica.
+
+A nivel biomédico, ambas patologías representan modelos distintos de
+herencia y predisposición genética:
+
+- **Cáncer (`Cancer`)**: es una enfermedad multifactorial compleja en la
+  que intervienen tanto alteraciones genéticas heredadas en genes de
+  susceptibilidad como factores ambientales e inestabilidad genómica
+  [@Genetic_disorder_cancer; @Cancer_hospital_mexico]. La identificación
+  de antecedentes familiares en línea materna o paterna resulta clave
+  para detectar síndromes de predisposición hereditaria y establecer
+  estrategias de prevención precoz [@Consenso_cancer_sociedad_española].
+- **Neuropatía óptica hereditaria de Leber
+  (`Leber's hereditary optic neuropathy`, LHON)**: es una enfermedad
+  neurodegenerativa de **herencia mitocondrial** caracterizada por la
+  pérdida aguda de la visión central debido a la degeneración de las
+  células ganglionares de la retina
+  [@Leber_hereditary_optic_neuropathy]. Clásicamente afecta con mayor
+  frecuencia a varones jóvenes y presenta una marcada penetrancia
+  incompleta, donde la edad de inicio y la expresión clínica están
+  moduladas por factores genéticos y ambientales adicionales
+  [@Manifestaciones_e_identificacion_Leber; @Cohorte_Swedish].
+
+## Selección de variables y estructura del dataset limpio.
+
+De las 45 variables originales, realizamos una criba para conservar las
+**7 variables** con menor tasa de ausencia de datos y mayor relevancia
+clínica con el fin de explicar ambas patologías:
+
++----------------------------------------------------+--------------+-----------------+
+| Variable                                           | Tipo         | Descripción     |
+|                                                    |              | biológica y     |
+|                                                    |              | clínica         |
++:===================================================+:=============+:================+
+| `Disorder.Subclass`                                | Categórica   | Diagnóstico     |
+|                                                    |              | específico del  |
+|                                                    |              | paciente        |
+|                                                    |              | (*Cancer* o     |
+|                                                    |              | *Leber's        |
+|                                                    |              | hereditary      |
+|                                                    |              | optic           |
+|                                                    |              | neuropathy*).   |
++----------------------------------------------------+--------------+-----------------+
+| `Patient.Age`                                      | Numérica     | Edad del        |
+|                                                    |              | paciente        |
+|                                                    |              | registrada en   |
+|                                                    |              | el momento del  |
+|                                                    |              | estudio (en     |
+|                                                    |              | años).          |
++----------------------------------------------------+--------------+-----------------+
+| `Gender`                                           | Categórica   | Sexo biológico  |
+|                                                    |              | del paciente    |
+|                                                    |              | (*Male* /       |
+|                                                    |              | *Female*).      |
++----------------------------------------------------+--------------+-----------------+
+| `Genes.in.mother.s.side`                           | Categórica   | Presencia de    |
+|                                                    |              | defectos        |
+|                                                    |              | genéticos       |
+|                                                    |              | heredados por   |
+|                                                    |              | vía materna     |
+|                                                    |              | (*Yes* / *No*). |
++----------------------------------------------------+--------------+-----------------+
+| `Paternal.gene`                                    | Categórica   | Presencia de    |
+|                                                    |              | alteraciones    |
+|                                                    |              | genéticas en la |
+|                                                    |              | línea familiar  |
+|                                                    |              | paterna (*Yes*  |
+|                                                    |              | / *No*).        |
++----------------------------------------------------+--------------+-----------------+
+| `Blood.cell.count..mcL.`                           | Numérica     | Recuento total  |
+|                                                    |              | de células      |
+|                                                    |              | sanguíneas por  |
+|                                                    |              | microlitro      |
+|                                                    |              | ($\text{mcL}$). |
++----------------------------------------------------+--------------+-----------------+
+| `White.Blood.cell.count..thousand.per.microliter.` | Numérica     | Recuento de     |
+|                                                    |              | leucocitos o    |
+|                                                    |              | glóbulos        |
+|                                                    |              | blancos (miles  |
+|                                                    |              | por             |
+|                                                    |              | microlitro).    |
++----------------------------------------------------+--------------+-----------------+
+
+### Cargar *Libraries* y *Dataset* limpio.
+
+A continuación, cargamos los paquetes necesarios para realizar el
+informe además del conjunto de datos depurado
+(`data_seleccion_limpio.csv`) y mostramos su estructura y primeras
+observaciones:
+
+```{r libraries}
+
+library(usethis)
+library(gitcreds)
+library(ggplot2)
+library(dplyr)
+library(knitr)
 ```
 
-## Including Plots
+Importar dataset limpio (usamos row.names = 1 para eliminar la primera
+columna que no tiene información de nuestras variables).
 
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
+```{r cargar datos limpios}
+datos_limpios <- read.csv("data_seleccion_limpio.csv", row.names = 1)
 ```
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+### Estructura general de las variables.
+
+```{r primeros 10 datos}
+knitr::kable(
+  head(datos_limpios, 10),
+  align = "c",
+  caption = "Tabla 1. Primeras 10 observaciones del conjunto de datos depurado (n = 567)."
+)
+```
+
+Como se observa, el conjunto final consta de **`r nrow(datos_limpios)`**
+pacientes y **`r ncol(datos_limpios)`** variables completamente libres de
+valores perdidos (`r sum(is.na(datos_limpios))` datos ausentes), lo que
+garantiza la validez de los análisis gráficos y contrastes estadísticos
+posteriores.
+
+# **Hipótesis**.
+
+
+# **Materiales y métodos**.
+
+

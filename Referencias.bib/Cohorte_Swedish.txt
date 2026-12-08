@@ -1,8 +1,0 @@
-@article{hedstrom2026functional,
-  title={Functional and structural analysis in relation to age at onset of Leber hereditary optic neuropathy: a Swedish cohort},
-  author={Hedstr{\"o}m, Johan and Nilsson, Maria and Fagerstr{\"o}m, Sofia and Engvall, Martin and Williams, Pete A and Venkataraman, Abinaya Priya},
-  journal={Eye},
-  pages={1--8},
-  year={2026},
-  publisher={Nature Publishing Group UK, London}
-}
