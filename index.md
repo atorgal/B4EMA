@@ -1,12 +1,30 @@
 **B4. Predict the genetic disorders dataset-of genomes**
 ================
 Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
-2026-12-07
+2026-12-08
 
-| <img src="Imagenes/Logo_UCO.png" style="width:20.0%" /> | Curso 2026/2027 <br><br> Asignatura: Computación, interpretación y presentación de datos en Biología | <img src="Imagenes/Logo_FacCiencias.png" style="width:27.0%" /> |
-|:--:|:--:|:--:|
+- [1 **Introducción**.](#1-introducción)
+  - [1.1 Contexto y origen de los
+    datos.](#11-contexto-y-origen-de-los-datos)
+  - [1.2 Enfermedades objeto de
+    estudio.](#12-enfermedades-objeto-de-estudio)
+  - [1.3 Selección de variables y estructura del dataset
+    limpio.](#13-selección-de-variables-y-estructura-del-dataset-limpio)
+- [2 **Hipótesis**.](#2-hipótesis)
+- [3 **Materiales y métodos**.](#3-materiales-y-métodos)
 
-# **Introducción**.
+|  |
+|:--:|
+| <img src="Imagenes/Logo_UCO.png" style="width:20.0%" /> Curso 2026/2027 <img src="Imagenes/Logo_FacCiencias.png" style="width:27.0%" /> |
+| <br><br> |
+| Asignatura: Computación, |
+| interpretación y |
+| presentación de datos en |
+| Biología |
+
+------------------------------------------------------------------------
+
+# 1 **Introducción**.
 
 Los **trastornos genéticos** constituyen un amplio grupo de patologías
 originadas por mutaciones en el ADN o por alteraciones en el número y la
@@ -17,7 +35,7 @@ los antecedentes familiares y los parámetros analíticos resulta
 fundamental para comprender su aparición y mejorar su diagnóstico
 temprano.
 
-## Contexto y origen de los datos.
+## 1.1 Contexto y origen de los datos.
 
 Para desarrollar este proyecto, hemos empleado el dataset clínico
 ***Predict the genetic disorders dataset-of-genomes***, obtenido de la
@@ -37,7 +55,7 @@ exclusivamente con el conjunto de entrenamiento
 (`train_genetic_disorders.csv`)**, que cuenta originalmente con 22.083
 observaciones y 45 variables.
 
-## Enfermedades objeto de estudio.
+## 1.2 Enfermedades objeto de estudio.
 
 Tras analizar los registros del dataset original, aplicamos un doble
 criterio metodológico para seleccionar las patologías de estudio:
@@ -64,17 +82,17 @@ herencia y predisposición genética:
 - **Cáncer (`Cancer`)**: es una enfermedad multifactorial compleja en la
   que intervienen tanto alteraciones genéticas heredadas en genes de
   susceptibilidad como factores ambientales e inestabilidad genómica
-  ([Vessey et al. 1999](#ref-Genetic_disorder_cancer); [Pérez-Ramı́rez et
-  al. 2020](#ref-Cancer_hospital_mexico)). La identificación de
-  antecedentes familiares en línea materna o paterna resulta clave para
-  detectar síndromes de predisposición hereditaria y establecer
-  estrategias de prevención precoz ([LOS
+  ([Vessey, Norbury, and Hickson 1999](#ref-Genetic_disorder_cancer);
+  [Pérez-Ramı́rez et al. 2020](#ref-Cancer_hospital_mexico)). La
+  identificación de antecedentes familiares en línea materna o paterna
+  resulta clave para detectar síndromes de predisposición hereditaria y
+  establecer estrategias de prevención precoz ([LOS
   2012](#ref-Consenso_cancer_sociedad_española)).
 - **Neuropatía óptica hereditaria de Leber
   (`Leber's hereditary optic neuropathy`, LHON)**: es una enfermedad
   neurodegenerativa de **herencia mitocondrial** caracterizada por la
   pérdida aguda de la visión central debido a la degeneración de las
-  células ganglionares de la retina ([Man et al.
+  células ganglionares de la retina ([Man, Turnbull, and Chinnery
   2002](#ref-Leber_hereditary_optic_neuropathy)). Clásicamente afecta
   con mayor frecuencia a varones jóvenes y presenta una marcada
   penetrancia incompleta, donde la edad de inicio y la expresión clínica
@@ -83,7 +101,7 @@ herencia y predisposición genética:
   1999](#ref-Manifestaciones_e_identificacion_Leber); [Hedström et al.
   2026](#ref-Cohorte_Swedish)).
 
-## Selección de variables y estructura del dataset limpio.
+## 1.3 Selección de variables y estructura del dataset limpio.
 
 De las 45 variables originales, realizamos una criba para conservar las
 **7 variables** con menor tasa de ausencia de datos y mayor relevancia
@@ -99,7 +117,7 @@ clínica con el fin de explicar ambas patologías:
 | `Blood.cell.count..mcL.` | Numérica | Recuento total de células sanguíneas por microlitro ($\text{mcL}$). |
 | `White.Blood.cell.count..thousand.per.microliter.` | Numérica | Recuento de leucocitos o glóbulos blancos (miles por microlitro). |
 
-### Cargar *Libraries* y *Dataset* limpio.
+### 1.3.1 Cargar *Libraries* y *Dataset* limpio.
 
 A continuación, cargamos los paquetes necesarios para realizar el
 informe además del conjunto de datos depurado
@@ -121,7 +139,7 @@ columna que no tiene información de nuestras variables).
 datos_limpios <- read.csv("data_seleccion_limpio.csv", row.names = 1)
 ```
 
-### Estructura general de las variables.
+### 1.3.2 Estructura general de las variables.
 
 ``` r
 knitr::kable(
@@ -132,7 +150,7 @@ knitr::kable(
 ```
 
 |  | Disorder.Subclass | Patient.Age | Gender | Genes.in.mother.s.side | Paternal.gene | Blood.cell.count..mcL. | White.Blood.cell.count..thousand.per.microliter. |
-|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | 2 | Cancer | 11 | Male | Yes | Yes | 4.720703 | 4.098210 |
 | 3 | Leber’s hereditary optic neuropathy | 11 | Male | Yes | No | 5.073391 | 8.605348 |
 | 4 | Leber’s hereditary optic neuropathy | 10 | Female | Yes | Yes | 5.067562 | 3.494528 |
@@ -152,11 +170,12 @@ variables completamente libres de valores perdidos (0 datos ausentes),
 lo que garantiza la validez de los análisis gráficos y contrastes
 estadísticos posteriores.
 
-# **Hipótesis**.
+# 2 **Hipótesis**.
 
-# **Materiales y métodos**.
+# 3 **Materiales y métodos**.
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-Cohorte_Swedish" class="csl-entry">
 
@@ -169,9 +188,9 @@ Optic Neuropathy: A Swedish Cohort.” *Eye*, 1–8.
 
 <div id="ref-Consenso_cancer_sociedad_española" class="csl-entry">
 
-LOS, CÓMO SE IDENTIFICAN. 2012. *Consenso En cáncer Hereditario Entre La
+LOS, CÓMO SE IDENTIFICAN. 2012. “Consenso En cáncer Hereditario Entre La
 Sociedad Española de Oncologı́a médica (SEOM) y Las Sociedades de
-Atención Primaria (SEMFYC, SEMERGEN y SEMG)*.
+Atención Primaria (SEMFYC, SEMERGEN y SEMG).”
 
 </div>
 
@@ -196,11 +215,12 @@ Jua Mex* 87 (4): 203–13.
 <div id="ref-Manifestaciones_e_identificacion_Leber" class="csl-entry">
 
 Santiesteban-Freixas, Rosaralis, M Rodrı́guez-Hernández, CE
-Mendoza-Santiesteban, et al. 1999. “Manifestaciones Clı́nicas e
-Identificación Molecular de Pacientes Con Neuropatı́a
-<span class="nocase">ó</span>ptica Hereditaria de Leber En Centro de
-Referencia Nacional Para La Neuroftalmologı́a En Cuba.” *Rev Neurol* 29
-(5): 408–15.
+Mendoza-Santiesteban, M Carrero-Salgado, M Francisco-Plasencia, I
+Mendez-Larramendi, S Vidal-Casalı́s, R Rivero-Reyes, and M Hirano. 1999.
+“Manifestaciones Clı́nicas e Identificación Molecular de Pacientes Con
+Neuropatı́a <span class="nocase">ó</span>ptica Hereditaria de Leber En
+Centro de Referencia Nacional Para La Neuroftalmologı́a En Cuba.” *Rev
+Neurol* 29 (5): 408–15.
 
 </div>
 
