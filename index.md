@@ -172,7 +172,30 @@ estadísticos posteriores.
 
 # 2 **Hipótesis**.
 
+<<<<<<< HEAD
 # 3 **Materiales y métodos**.
+=======
+Neuropatía óptica -> Edad, variantes de la madre, género y glóbulos blancos
+Cáncer -> edad, variantes maternos y paternos, recuento de glóbulos blancos y células sanguíneas
+
+## **Hipótesis para la Neuropatía Óptica hereditaria de Leber**:
+## **Hipótesis nula:** 
+No existe relación estadísticamente significativa entre entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células
+sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
+
+## **Hipótesis alternativa:**
+Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células sanguíneas
+sobre la Neuropatía Óptica hereditaria de Leber.
+
+## **Hipótesis para el Cáncer:**
+## **Hipótesis nula:**
+No existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos y paternos, recuento de glóbulos blancos y células sanguíneas sobre el Cáncer.
+
+## **Hipótesis alternativa:**
+Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos y paternos, recuento de glóbulos blancos y células sanguíneas sobre la Neuropatía Óptica hereditaria de Leber
+
+# **Materiales y métodos**.
+>>>>>>> 20ebc73ae20c97860bbdfcd7e2d55d31e7eabf46
 
 <div id="refs" class="references csl-bib-body hanging-indent"
 entry-spacing="0">
