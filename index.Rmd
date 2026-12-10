@@ -184,7 +184,7 @@ datos_limpios <- read.csv("data_seleccion_limpio.csv", row.names = 1)
 knitr::kable(
   head(datos_limpios, 10),
   align = "c",
-  caption = "Tabla 1. Primeras 10 observaciones del conjunto de datos depurado (n = 567)."
+  caption = "Tabla 1. Primeras 10 observaciones del conjunto de datos depurado (n = 567).", row.names = FALSE
 )
 ```
 
@@ -200,22 +200,138 @@ Neuropatía óptica -> Edad, variantes de la madre, género y glóbulos blancos
 Cáncer -> edad, variantes maternos y paternos, recuento de glóbulos blancos y células sanguíneas
 
 ## **Hipótesis para la Neuropatía Óptica hereditaria de Leber:**
-## **Hipótesis nula:** 
+### **Hipótesis nula:** 
 No existe relación estadísticamente significativa entre entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células
 sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
 
-## **Hipótesis alternativa:** 
+### **Hipótesis alternativa:** 
 Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células sanguíneas
 sobre la Neuropatía Óptica hereditaria de Leber.
 
 ## **Hipótesis para el Cáncer:**
-## **Hipótesis nula:**
+### **Hipótesis nula:**
 No existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos y paternos, recuento de glóbulos blancos y células sanguíneas sobre el Cáncer.
 
-## **Hipótesis alternativa:**
+### **Hipótesis alternativa:**
 Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos y paternos, recuento de glóbulos blancos y células sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
 
 
 # **Materiales y métodos**.
 
+## **Materiales**
 
+Este trabajo se ha realizado a partir del conjunto de datos original [train_genetic_disorcers.csv](https://www.kaggle.com/datasets/aibuzz/predict-the-genetic-disorders-datasetof-genomes/data?select=train_genetic_disorders.csv) obtenido en la plataforma pública [Kaggle](https://www.kaggle.com/datasets). 
+El archivo contiene un amplio conjunto de variables demográficas (como la edad o el género), clínica (como la presencia de distintos síntomas registrados), analítica (como los recuentos celulares en sangre y leucocitos) y genética o de antecedentes familiares (como la herencia materna y paterna y la presencia de genes heredados del progenitor), además de las variables objetivo de clasificación diagnóstica `Genetic.Disorder` y `Disorder.Subclass`. 
+
+A partir de este conjunto de datos inicial y tras una criba previa de valores ausentes, se generó un archivo .csv limpio y filtrado con un total de `r nrow(datos_limpios)` registros correspondientes y las subclases *Leber's hereditary optic neuropathy* con `r sum(datos_limpios$Disorder.Subclass == "Leber's hereditary optic neuropathy")` casos y *Cancer* con `r sum(datos_limpios$Disorder.Subclass == "Cancer")` casos, conservando únicamente las variables seleccionadas para el análisis. 
+
+- **`Disorder.Subclass`** : subclase del trastorno genético estudiado. 
+
+- **`Patient.Age`**: edad del paciente (variable numérica entera). 
+
+- **`Gender`**: género registrado para el paciente. 
+
+- **`Genes.in.mother.s.side`**: indica si se registra implicación genética por vía materna. 
+
+- **`Paternal.gene`**: indica si se registra implicación de algún gen de origen paterno. 
+
+- **`Blood.cell.count..mcL`**: recuento de células sanguíneas en microlitros (variable numérica entera)
+
+- **`White.Blood.cell.coun..thousand.per.microliter.`**: recuento de leucocitos o glóbulos blancos en miles por microlitro (variable numérica continua).
+
+El archivo reúne tanto variables categóricas como numéricas sobre una muestra pediátrica de entre `r min(datos_limpios$Patient.Age)` y `r max(datos_limpios$Patient.Age)` años (con una media de `r round(mean(datos_limpios$Patient.Age), 2)` años). Todo el manejo de datos y la redacción se han desarollado en R y R Markdown (apoyándonos en paquetes como dplyr, knitr y ggplot2). 
+
+## **Métodos**
+
+### Análisis estadísticos básicos para el Cáncer
+
+Para caracterizar el subconjunto de pacientes diagnosticado con cáncer (n = `r sum(datos_limpios$Disorder.Subclass == "Cancer")`), se calculó en primer lugar la media, mediana y desviación estándar de las variables numéricas continuas y discretas incluidas en el estudio: la edad del paciente (`Patient.Age`), el recuento de células sanguíneas (`Blood.cell.count..mcL`) y el recuento de glóbulos blancos (`White.Blood.cell.count..thousand.per.microliter`). 
+
+Este resumen permite observar tanto la tendencia central como la dispersión de cada variable dentro del grupo, contrastando media y mediana para detectar posibles asimetrías o valores extremos antes de realizar comparaciones entre subgrupos. 
+
+```{r cancer_limpio, echo = FALSE}
+cancer_analisis <- datos_limpios %>%
+  filter(Disorder.Subclass == "Cancer") %>% 
+  summarise(
+    edad_media = mean(Patient.Age, na.rm = TRUE),
+    edad_mediana = median(Patient.Age, na.rm = TRUE),
+    edad_sd = sd(Patient.Age, na.rm = TRUE),
+    wbc_media = mean(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE),
+    wbc_mediana = median(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE),
+    wbc_sd = sd(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE),
+    rbc_media = mean(Blood.cell.count..mcL., na.rm = TRUE),
+    rbc_mediana = median(Blood.cell.count..mcL., na.rm = TRUE),
+    rbc_sd = sd(Blood.cell.count..mcL., na.rm = TRUE) #Con la función sd vemos la desviación estándar de las muestras (la dispersión alrededor de la media)
+  )
+
+#Con la función na.rm lo que realmente estamos haciendo es indicar que ignore o elimine los valores vacíos antes de hacer el cálculo, tal como indica su nombre (NA remove). 
+
+#Este código es importante usarlo porque R si se intenta hacer la media o contar un conjunto de datos que tiene al menos una celda vacía, devolverá NA como resultado total, ya que no tiene unos valores exactos para poder calcularlo. 
+
+#En este caso lo utilizamos para que a la hora de realizar los cálculos que se muestran en la tabla coja algún valor que se haya podido pasar en el filtrado. 
+
+```
+
+```{r tabla_cancer_limpio}
+knitr::kable(
+  head(cancer_analisis),
+  align = "c",
+  caption = "Tabla 2. Cálculo de distintas variables en el Cancer."
+)
+```
+
+Lo que esta tabla representa es: 
+
+- La edad se distribuye de manera equilibrada dentro de la muestra, ya que la mediana y la media tienen unos valores similares. 
+
+- En los glóbulos blancos la media y la mediana son ligeramente desiguales, lo que sugiere que algunos apcientes tienen unos datos más altos que otros. 
+
+- En las células sanguíneas todos los pacientes recogidos con cáncer tienen una cantidad similar, lo que sugiere unan falta de variabilidad entre los individuos en cuanto a las células sanguíneas. 
+
+### Relación entre la herencia genética materna y paterna. 
+
+Para comprobar si los pacientes con cáncer que presentan variantes genéticas por vía materna (`Genes.in.mother.s.side`) suelen coincidir también con variantes por vía paterna (`Paternal.gene`) o si ambas vías aparecen habitualmente por separado, se elaboró un diagrama de barras apiladas en porcentajes junto con su tabla de contingencia.
+
+Representar los datos en proporciones (0–100 %) permite comparar de forma directa el peso relativo de la herencia paterna dentro de cada categoría materna, evitando que las diferencias en el tamaño de cada grupo distorsionen la lectura visual.
+
+```{r cancer_herencia, echo=FALSE, include=FALSE}
+cancer_herencia <- datos_limpios %>% 
+  filter(Disorder.Subclass == "Cancer")
+```
+
+
+```{r gráfico_1, fig.align='center', fig.cap= "Gráfico 1. Gráfico de barras apliadas en proporciones (100%)"}
+cancer_herencia %>% 
+  ggplot(aes(x = Genes.in.mother.s.side, fill = Paternal.gene)) +
+  geom_bar(position = "fill", alpha = 0.9) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(option = "viridis") + 
+  labs(
+    title = "Herencia paterna según variante materna\nen pacientes con Cáncer",
+    x = "Variante en genes maternos",
+    y = "Porcentaje de pacientes (%)",
+    fill = "Gen paterno"
+  ) +
+  theme_minimal()
+```
+
+```{r tabla_contingencia}
+tabla_herencia <- table(
+  Materno = cancer_herencia$Genes.in.mother.s.side,
+  Paterno = cancer_herencia$Paternal.gene
+)
+print(tabla_herencia)
+```
+
+
+En la tabla de contingencia y el gráfico resultante se observa que la mayoría de los pacientes no registra variantes en ninguno de los dos progenitores (**46 casos, 58,23 %**), mientras que cuando existe implicación genética esta suele presentarse de forma aislada: **20 pacientes (25,32 %)** presentan únicamente variante materna y **11 pacientes (13,92 %)** únicamente variante paterna. Por el contrario, la coincidencia simultánea de variantes maternas y paternas es minoritaria (**2 casos, 2,53 %**), lo que en el gráfico de proporciones se traduce en un porcentaje cercano al 9–10 % dentro del grupo con variante materna frente a aproximadamente un 19–20 % de variante paterna entre quienes no tienen variante materna.
+
+```{r test_de_Fisher}
+fisher.test(tabla_herencia) 
+```
+
+```{r chi_cuadrado, warning=TRUE}
+chisq.test(tabla_herencia) 
+```
+
+Al evaluar estadísticamente esta relación, el bajo número de observaciones en la casilla conjunta (con una frecuencia esperada inferior a 5) aconseja priorizar la **prueba exacta de Fisher**, apoyándose en la prueba de **chi-cuadrado ($\chi^2$)** como complemento. Tanto la prueba exacta de Fisher ($p = 0,3338$, *odds ratio* $= 0,42$, IC 95 %: $0,04 - 2,21$) como el contraste de chi-cuadrado ($p > 0,05$, con la correspondiente advertencia de R por baja frecuencia esperada) indican que no existe asociación estadísticamente significativa entre la herencia materna y la paterna en los pacientes con cáncer analizados.
