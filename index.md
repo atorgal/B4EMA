@@ -1,7 +1,7 @@
 **B4. Predict the genetic disorders dataset-of genomes**
 ================
 Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
-2026-12-10
+2026-12-11
 
 - [1 **Introducción**.](#1-introducción)
   - [1.1 Contexto y origen de los
@@ -17,6 +17,10 @@ Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
 - [3 **Materiales y métodos**.](#3-materiales-y-métodos)
   - [3.1 **Materiales**](#31-materiales)
   - [3.2 **Métodos**](#32-métodos)
+  - [3.3 Modelo lineal generalizado (GLM) para el
+    Cáncer](#33-modelo-lineal-generalizado-glm-para-el-cáncer)
+  - [3.4 Conclusión general para el
+    Cáncer](#34-conclusión-general-para-el-cáncer)
 
 |  |
 |:--:|
@@ -208,7 +212,7 @@ blancos y células sanguíneas sobre el Cáncer.
 
 Existe relación estadísticamente significativa entre las variables edad,
 variantes en genes maternos y paternos, recuento de glóbulos blancos y
-células sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
+células sanguíneas sobre el Cáncer.
 
 # 3 **Materiales y métodos**.
 
@@ -299,7 +303,7 @@ Lo que esta tabla representa es:
   tienen una cantidad similar, lo que sugiere unan falta de variabilidad
   entre los individuos en cuanto a las células sanguíneas.
 
-### 3.2.2 Relación entre la herencia genética materna y paterna.
+#### 3.2.1.1 Relación entre la herencia genética materna y paterna.
 
 Para comprobar si los pacientes con cáncer que presentan variantes
 genéticas por vía materna (`Genes.in.mother.s.side`) suelen coincidir
@@ -336,6 +340,8 @@ Gráfico 1. Gráfico de barras apliadas en proporciones (100%)
 </p>
 
 </div>
+
+**ANÁLISIS**
 
 ``` r
 tabla_herencia <- table(
@@ -395,11 +401,289 @@ Al evaluar estadísticamente esta relación, el bajo número de
 observaciones en la casilla conjunta (con una frecuencia esperada
 inferior a 5) aconseja priorizar la **prueba exacta de Fisher**,
 apoyándose en la prueba de **chi-cuadrado ($\chi^2$)** como complemento.
-Tanto la prueba exacta de Fisher ($p = 0,3338$, *odds ratio* $= 0,42$,
-IC 95 %: $0,04 - 2,21$) como el contraste de chi-cuadrado ($p > 0,05$,
-con la correspondiente advertencia de R por baja frecuencia esperada)
-indican que no existe asociación estadísticamente significativa entre la
-herencia materna y la paterna en los pacientes con cáncer analizados.
+Tanto la prueba exacta de Fisher ($p = 0,3338$, *odds ratio* $= 0,42$)
+como el contraste de chi-cuadrado ($p > 0,05$, con la correspondiente
+advertencia de R por baja frecuencia esperada) indican que no existe
+asociación estadísticamente significativa entre la herencia materna y la
+paterna en los pacientes con cáncer analizados.
+
+#### 3.2.1.2 Distribución del recuento de glóbulos blancos según los antecedentes genéticos
+
+Una vez aislada la relación entre la herencia materna y paterna, el
+siguiente objetivo dentro del grupo de pacientes con cáncer es evaluar
+si la presencia de variantes genéticas influye en el recuento de
+glóbulos blancos (`White.Blood.cell.count..thousand.per.microliter.`).
+
+Para explorar visualmente si los pacientes con variante materna
+(`Genes.in.mother.s.side`) o paterna (`Paternal.gene`) presentan niveles
+de leucocitos disitntos respecto a quienes no tienen antecedentes
+registrados, se representaron curvas de densidad superpuestas.
+
+Dacdo que los subgrupos con variantes genéticas cuentan con un número
+reducido de observaciones frente a los grupo sin variante, las curvas de
+densidad permiten comparra de forma clara y continua dónde se concentran
+los valroes más frecuentes y comprobar si ambas distribuciones se
+solapan o se desplazan entre sí, sirviendo de base antes de aplicar el
+contraste estadístico correspondiente.
+
+``` r
+cancer_herencia %>% 
+  ggplot(aes(x = White.Blood.cell.count..thousand.per.microliter.,
+             fill = Genes.in.mother.s.side)) + 
+  scale_fill_viridis_d(option = "viridis") +
+  geom_density(alpha = 0.5) +  
+  labs(x = "Glóbulos blancos (miles / µl", 
+       y = "Densidad", 
+       ) +
+  theme_minimal()
+```
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/variante_materna-1.png" alt="Gráico 1: Distribución de glóbulos blancos según variante materna" width="60%" />
+<p class="caption">
+
+Gráico 1: Distribución de glóbulos blancos según variante materna
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/variante_paterna-1.png" alt="Gráico 2: Distribución de glóbulos blancos según variante paterna" width="60%" />
+<p class="caption">
+
+Gráico 2: Distribución de glóbulos blancos según variante paterna
+</p>
+
+</div>
+
+En ambos gráficos se observa que las curvas de los pacientes con y sin
+variante genética (tanto materna como paterna) se solapan casi por
+completo a lo l argo de todo el rango de valores.
+
+Aunque los grupos con variante genética (`Yes` en amarillo) muestran una
+ligera mayor concentración en recuentos algo más bajos frente a quienes
+no tienen variante (`No` en morado), las diferencias visuales son
+pequeñas y ambas distribuciones comparten prácticamente el mismo rango,
+por lo que no parece haber un cambio marcado en los niveles de glóbulos
+blancos según los antecedentes.
+
+**ANÁLISIS**
+
+Para comprobar si las pequeñas diferencias visuales observadas en las
+curvas de densidad entre los pacientes con y sin antecedentes tienen un
+respaldo estadístico, se realiza un contraste de hipótesis comparando el
+recuento medio de glóbulos blancos según la presencia o ausencia de
+variantes materna y paternas.
+
+Esto va a permitir confirmar de forma objetiva si la media de leucocitos
+cambia significativamente entre ambos grupos o si las variantes en los
+gráficos se deben simplemente a la variabilidfad natural de la muestra.
+Para ello, usamos la prueba *t* de Student (`t.test()`).
+
+``` r
+t_materno <- t.test(
+  White.Blood.cell.count..thousand.per.microliter. ~ Genes.in.mother.s.side,
+  data = cancer_herencia
+)
+t_materno
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  White.Blood.cell.count..thousand.per.microliter. by Genes.in.mother.s.side
+    ## t = 1.677, df = 37.388, p-value = 0.1019
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.2455022  2.6085185
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          8.104224          6.922715
+
+Este código expresado, sería el mismo que usaríamos para realizar el
+contraste con la variante paterna, pero utilizante la variable de
+`Paternal.gene`.
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  White.Blood.cell.count..thousand.per.microliter. by Paternal.gene
+    ## t = 0.095036, df = 15.885, p-value = 0.9255
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -1.894010  2.071689
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          7.789815          7.700976
+
+En los resultados de la prueba para la **variante materna**, la media de
+glóbulos blancos es de 8.10 miles/µL sin la variante (`No`) frente a
+6.92 miles/µL con variante (`Yes`), pero esta diferencia no es
+estadísticamente significativa ($p = 0,1019$), por lo que no puede
+segurarse que la variante materna cambie los niveles de leucocitos.
+
+En el caso de la **variante paterna**, las medias son prácticamente
+iguales (7.79 miles/µL sin la variante frente a 7.70 miles/µL con
+variante) y tampoco hay diferencia significativa ($p = 0,9255$).
+
+Por lo que, los datos indican que tener variante genética materna o
+paterna no modifica de forma clara ni significativa el recuento de
+glóbulos blancos en estos pacientes con cáncer.
+
+## 3.3 Modelo lineal generalizado (GLM) para el Cáncer
+
+Para evaluar de forma conjunta si la edad, la presencia de varaintes
+genéticas maternas y paternas, el recuento de glóbulos blancos y el
+recuento de células sanguíneas se asocian con la presencia de Cáncer
+dentro del conjunto de datos depurado (`datos_limpios`), se ajustó un
+**modelo lineal generalizado (GLM) de familia binomial**.
+
+A diferencia de los contrastes bivariantes anteriores, esto va a
+permitir estimar el efecto de cada variable controlando simultáneamente
+el resto de predictores incluidos en la hipótesis.
+
+    ## 
+    ## Call:
+    ## glm(formula = es_cancer ~ Patient.Age + Genes.in.mother.s.side + 
+    ##     Paternal.gene + White.Blood.cell.count..thousand.per.microliter. + 
+    ##     Blood.cell.count..mcL., family = binomial(), data = datos_glm_cancer)
+    ## 
+    ## Coefficients:
+    ##                                                  Estimate Std. Error z value
+    ## (Intercept)                                       3.59660    3.95271   0.910
+    ## Patient.Age                                       0.02476    0.03363   0.736
+    ## Genes.in.mother.s.sideYes                        -2.13549    0.29068  -7.346
+    ## Paternal.geneYes                                 -2.12063    0.33487  -6.333
+    ## White.Blood.cell.count..thousand.per.microliter.  0.03530    0.05240   0.674
+    ## Blood.cell.count..mcL.                           -0.80672    0.80427  -1.003
+    ##                                                  Pr(>|z|)    
+    ## (Intercept)                                         0.363    
+    ## Patient.Age                                         0.462    
+    ## Genes.in.mother.s.sideYes                        2.03e-13 ***
+    ## Paternal.geneYes                                 2.41e-10 ***
+    ## White.Blood.cell.count..thousand.per.microliter.    0.501    
+    ## Blood.cell.count..mcL.                              0.316    
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## (Dispersion parameter for binomial family taken to be 1)
+    ## 
+    ##     Null deviance: 457.85  on 566  degrees of freedom
+    ## Residual deviance: 331.81  on 561  degrees of freedom
+    ## AIC: 343.81
+    ## 
+    ## Number of Fisher Scoring iterations: 6
+
+``` r
+AIC(modelo_glm_cancer)
+```
+
+    ## [1] 343.8093
+
+``` r
+modelo_glm_cancer_reducido <- glm(
+  es_cancer ~ Genes.in.mother.s.side + Paternal.gene,
+  data = datos_glm_cancer,
+  family = binomial(link = "logit")
+)
+
+AIC(modelo_glm_cancer, modelo_glm_cancer_reducido)
+```
+
+    ##                            df      AIC
+    ## modelo_glm_cancer           6 343.8093
+    ## modelo_glm_cancer_reducido  3 339.8576
+
+``` r
+modelo_pasoapaso_cancer <- step(modelo_glm_cancer, direction = "both", trace = FALSE)
+summary(modelo_pasoapaso_cancer)
+```
+
+    ## 
+    ## Call:
+    ## glm(formula = es_cancer ~ Genes.in.mother.s.side + Paternal.gene, 
+    ##     family = binomial(), data = datos_glm_cancer)
+    ## 
+    ## Coefficients:
+    ##                           Estimate Std. Error z value Pr(>|z|)    
+    ## (Intercept)                 0.1150     0.2017   0.570    0.569    
+    ## Genes.in.mother.s.sideYes  -2.1476     0.2897  -7.412 1.24e-13 ***
+    ## Paternal.geneYes           -2.1435     0.3339  -6.420 1.36e-10 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## (Dispersion parameter for binomial family taken to be 1)
+    ## 
+    ##     Null deviance: 457.85  on 566  degrees of freedom
+    ## Residual deviance: 333.86  on 564  degrees of freedom
+    ## AIC: 339.86
+    ## 
+    ## Number of Fisher Scoring iterations: 6
+
+Al ajustar el modelo lineal generalizado (GLM) binomial para estudiar el
+**Cáncer** junto con todas las variables de la hipótesis ($n = 567$,
+`AIC = 343.81`), el modelo mejora frente al modelo nulo.
+
+Además, al simplificar el ajuste dejando únicamente las variables
+significativas (`modelo_glm_cancer_reducido`), el criterio de
+información desciende hasta `AIC = 339.86`, lo que confirma que
+prescindir de las variables no significativas mejora la eficiencia del
+modelo sin perder capacidad explicativa.
+
+Tanto las **variantes genéticas maternas** ($\beta = -2,14$,
+$p = 2,03 \times 10^{-13}$) como las **variantes genéticas paternas**
+($\beta = -2,12$, $p = 2,41 \times 10^{-10}$) son estadísticamente muy
+significativas. A nivel biológico, el signo negativo tiene sentido
+porque se compara el cáncer frente a otros trastornos genéticos donde la
+herencia familiar directa es muy habitual; en cambio, muchos cánceres
+—especialmente en edades tempranas— suelen deberse a mutaciones
+somáticas *de novo* y no tanto a variantes heredadas de los padres.
+
+Por el contrario, la **edad** ($p = 0,462$), el **recuento de glóbulos
+blancos** ($p = 0,501$) y el **recuento de células sanguíneas**
+($p = 0,316$) no resultan estadísticamente significativos. En biología,
+esto encaja con que en este grupo de edad las diferencias etarias son
+acotadas y con que los recuentos sanguíneos generales no suelen
+alterarse de forma clara ni constante por el simple hecho de tener
+cáncer.
+
+En conjunto, se rechaza la hipótesis nula de forma parcial: dentro de
+este modelo, los antecedentes genéticos maternos y paternos sí muestran
+una relación significativa con el diagnóstico de cáncer, mientras que la
+edad y los recuentos de glóbulos blancos y células sanguíneas no aportan
+diferencias significativas.
+
+## 3.4 Conclusión general para el Cáncer
+
+Los análisis descriptivos, bivariantes y multivariantes realizados sobre
+los pacienetes con cáncer reflejan que el cáncer es una **enfermedad
+compleja y multifacorial**, cuyo desarrollo no depende de una única
+variable clínica ni de un patrón hereditario simple.
+
+Por un lado, la exploración de los antecedentes familiares muestra que
+la mayoría de los casos aparecen sin varaitnes registradas en ninguno de
+los progenitores y que la herencia materna y paterna actúan de manera
+independiente entre sí, lo cual es coherente con el peso que tienen las
+**mutaciones somáticas adquiridas (*de novo*)** y los factores
+ambientales frente a la herencia geminal clásica, especialmente al
+comparar el cáncer con otros trastornos estrictamente monogénicos o
+mitocondriales.
+
+Por otro lado, ni el recuento de glóbulos blancos ni el de células
+sanguíneas ni la edad muestran diferencias estadísticamente
+significativas tanto en los contrastes individuales como en e l momdelo
+lineal generalizado (GLM), lo que refleja la gran heterogeneidad
+biológica entre distintos tipos de timores y confirma que los parámetros
+generales de la sangre no bastan por sí solos para caracterizar esta
+patología.
+
+De este modo, los resultados respaldan la necesidad de abordar el
+estudio del cáncer desde una perspectiva integradora que combine
+información genética, molecular y clínica más específica, más allá de
+los antecedentes parentales básicos o los recuentos celulares
+rutinarios.
 
 <div id="refs" class="references csl-bib-body hanging-indent"
 entry-spacing="0">
