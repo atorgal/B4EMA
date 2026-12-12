@@ -186,10 +186,6 @@ estadísticos posteriores.
 
 # 2 **Hipótesis**.
 
-Neuropatía óptica -\> Edad, variantes de la madre, género y glóbulos
-blancos Cáncer -\> edad, variantes maternos y paternos, recuento de
-glóbulos blancos y células sanguíneas
-
 ## 2.1 **Hipótesis para la Neuropatía Óptica Hereditaria de Leber:**
 
 ### 2.1.1 **Justificación biológica:**

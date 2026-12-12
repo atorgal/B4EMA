@@ -195,7 +195,6 @@ garantiza la validez de los análisis gráficos y contrastes estadísticos
 posteriores.
 
 # **Hipótesis**.
-
 ## **Hipótesis para la Neuropatía Óptica Hereditaria de Leber:**
 ### **Justificación biológica:** 
 La neuropatía óptica hereditaria de Leber es un trastorno mitocondrial de transmisión exclusivamente materna, por lo que el perfil clínico y demográfico no debería condicionar la herencia del gen.
