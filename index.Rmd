@@ -406,7 +406,7 @@ En el caso de la **variante paterna**, las medias son prácticamente iguales (7.
 
 Por lo que, los datos indican que tener variante genética materna o paterna no modifica de forma clara ni significativa el recuento de glóbulos blancos en estos pacientes con cáncer. 
 
-## Modelo lineal generalizado (GLM) para el Cáncer
+### Modelo lineal generalizado (GLM) para el Cáncer
 
 Para evaluar de forma conjunta si la edad, la presencia de varaintes genéticas maternas y paternas, el recuento de glóbulos blancos y el recuento de células sanguíneas se asocian con la presencia de Cáncer dentro del conjunto de datos depurado (`datos_limpios`), se ajustó un **modelo lineal generalizado (GLM) de familia binomial**. 
 
@@ -466,7 +466,7 @@ Por el contrario, la **edad** ($p = 0,462$), el **recuento de glóbulos blancos*
 
 En conjunto, se rechaza la hipótesis nula de forma parcial: dentro de este modelo, los antecedentes genéticos maternos y paternos sí muestran una relación significativa con el diagnóstico de cáncer, mientras que la edad y los recuentos de glóbulos blancos y células sanguíneas no aportan diferencias significativas.
 
-## Conclusión general para el Cáncer
+### Conclusión general para el Cáncer
 
 Los análisis descriptivos, bivariantes y multivariantes realizados sobre los pacienetes con cáncer reflejan que el cáncer es una **enfermedad compleja y multifacorial**, cuyo desarrollo no depende de una única variable clínica ni de un patrón hereditario simple. 
 
