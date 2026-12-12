@@ -17,6 +17,8 @@ Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
 - [3 **Materiales y métodos**.](#3-materiales-y-métodos)
   - [3.1 **Materiales**](#31-materiales)
   - [3.2 **Métodos**](#32-métodos)
+<<<<<<< HEAD
+=======
   - [3.3 Modelo lineal generalizado (GLM) para el
     Cáncer](#33-modelo-lineal-generalizado-glm-para-el-cáncer)
   - [3.4 Conclusión general para el
@@ -26,6 +28,7 @@ Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
     Leber.](#35-modelo-lineal-generalizado-glm-para-la-neuropatía-óptica-hereditaria-de-leber)
   - [3.6 Conclusión general para la Neuropatía óptica hereditaria de
     Leber.](#36-conclusión-general-para-la-neuropatía-óptica-hereditaria-de-leber)
+>>>>>>> 2e971418bc24bd2b08c0cfa60dcef55176c2c765
 
 |  |
 |:--:|
@@ -536,7 +539,7 @@ Por lo que, los datos indican que tener variante genética materna o
 paterna no modifica de forma clara ni significativa el recuento de
 glóbulos blancos en estos pacientes con cáncer.
 
-## 3.3 Modelo lineal generalizado (GLM) para el Cáncer
+### 3.2.2 Modelo lineal generalizado (GLM) para el Cáncer
 
 Para evaluar de forma conjunta si la edad, la presencia de varaintes
 genéticas maternas y paternas, el recuento de glóbulos blancos y el
@@ -659,7 +662,7 @@ una relación significativa con el diagnóstico de cáncer, mientras que la
 edad y los recuentos de glóbulos blancos y células sanguíneas no aportan
 diferencias significativas.
 
-## 3.4 Conclusión general para el Cáncer
+### 3.2.3 Conclusión general para el Cáncer
 
 Los análisis descriptivos, bivariantes y multivariantes realizados sobre
 los pacienetes con cáncer reflejan que el cáncer es una **enfermedad
@@ -674,14 +677,6 @@ independiente entre sí, lo cual es coherente con el peso que tienen las
 ambientales frente a la herencia geminal clásica, especialmente al
 comparar el cáncer con otros trastornos estrictamente monogénicos o
 mitocondriales.
-
-Por otro lado, ni el recuento de glóbulos blancos ni el de células
-sanguíneas ni la edad muestran diferencias estadísticamente
-significativas tanto en los contrastes individuales como en e l momdelo
-lineal generalizado (GLM), lo que refleja la gran heterogeneidad
-biológica entre distintos tipos de timores y confirma que los parámetros
-generales de la sangre no bastan por sí solos para caracterizar esta
-patología.
 
 De este modo, los resultados respaldan la necesidad de abordar el
 estudio del cáncer desde una perspectiva integradora que combine
