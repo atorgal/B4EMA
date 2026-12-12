@@ -175,7 +175,7 @@ Importar dataset limpio (usamos row.names = 1 para eliminar la primera
 columna que no tiene información de nuestras variables).
 
 ```{r cargar datos limpios}
-datos_limpios <- read.csv("data_seleccion_limpio.csv", row.names = 1)
+datos_limpios <- read.csv("train_genetic_disorders.csv/data_seleccion_limpio.csv", row.names = 1)
 ```
 
 ### Estructura general de las variables.
@@ -196,17 +196,16 @@ posteriores.
 
 # **Hipótesis**.
 
-Neuropatía óptica -> Edad, variantes de la madre, género y glóbulos blancos
-Cáncer -> edad, variantes maternos y paternos, recuento de glóbulos blancos y células sanguíneas
+## **Hipótesis para la Neuropatía Óptica Hereditaria de Leber:**
+### **Justificación biológica:** 
+La neuropatía óptica hereditaria de Leber es un trastorno mitocondrial de transmisión exclusivamente materna, por lo que el perfil clínico y demográfico no debería condicionar la herencia del gen.
 
-## **Hipótesis para la Neuropatía Óptica hereditaria de Leber:**
 ### **Hipótesis nula:** 
-No existe relación estadísticamente significativa entre entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células
-sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
+La edad, el género y los recuentos sanguíneos no están asociados con presentar el gen hereditario materno.
 
-### **Hipótesis alternativa:** 
-Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos, recuento de glóbulos blancos y células sanguíneas
-sobre la Neuropatía Óptica hereditaria de Leber.
+### **Hipótesis alternativa:**
+Al menos una de estas variables sí se relaciona con la presencia del gen materno.
+
 
 ## **Hipótesis para el Cáncer:**
 ### **Hipótesis nula:**
@@ -214,7 +213,6 @@ No existe relación estadísticamente significativa entre las variables edad, va
 
 ### **Hipótesis alternativa:**
 Existe relación estadísticamente significativa entre las variables edad, variantes en genes maternos y paternos, recuento de glóbulos blancos y células sanguíneas sobre el Cáncer.
-
 
 # **Materiales y métodos**.
 
@@ -476,3 +474,286 @@ Por otro lado, ni el recuento de glóbulos blancos ni el de células sanguíneas
 
 De este modo, los resultados respaldan la necesidad de abordar el estudio del cáncer desde una perspectiva integradora que combine información genética, molecular y clínica más específica, más allá de los antecedentes parentales básicos o los recuentos celulares rutinarios.
 
+### Análisis estadísticos descriptivos para la Neuropatía óptica hereditaria de Leber
+
+Para caracterizar el subconjunto de pacientes diagnosticados con Neuropatía óptica hereditaria de Leber ($n = `r sum(datos_limpios$Disorder.Subclass == "Leber's hereditary optic neuropathy")`$), se filtró el conjunto de datos depurado (`datos_seleccion_limpio.csv`) y se realizó una exploración descriptiva inicial de las variables demográficas, genéticas y hematológicas incluidas en el estudio. 
+
+Este resumen inicial permite observar cómo se comportan las variables por separado, comprobar qué categoría predomina en las variables cualitativas y detectar la posible presencia de valores extremos atípicos en las variables numéricas antes de abordar los contrastes de hipótesis.
+
+La variable género se distribuye de forma equilibrada entre las categorías registradas (Female, Male y Ambiguous), siendo esta última una categoría propia del dataset original que recoge casos con sexo biológico no determinado o ambiguo en el registro clínico.
+
+```{r leber_filtrado, echo=FALSE, include=FALSE}
+datos <- if(file.exists("train_genetic_disorders.csv/data_seleccion_limpio.csv")){read.csv("train_genetic_disorders.csv/data_seleccion_limpio.csv")}else {read.csv("data_seleccion_limpio.csv")}
+
+datos_leber <- datos[datos$Disorder.Subclass == "Leber's hereditary optic neuropathy", ]
+
+leber_analisis <- datos_leber %>%
+  summarise(
+    edad_media = round(mean(Patient.Age, na.rm = TRUE), 2),
+    edad_mediana = median(Patient.Age, na.rm = TRUE),
+    edad_sd = round(sd(Patient.Age, na.rm = TRUE), 2),
+    wbc_media = round(mean(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE), 2),
+    wbc_mediana = round(median(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE), 2),
+    wbc_sd = round(sd(White.Blood.cell.count..thousand.per.microliter., na.rm = TRUE), 2),
+    rbc_media = round(mean(Blood.cell.count..mcL., na.rm = TRUE), 2),
+    rbc_mediana = round(median(Blood.cell.count..mcL., na.rm = TRUE), 2),
+    rbc_sd = round(sd(Blood.cell.count..mcL., na.rm = TRUE), 2))
+
+tabla_freq_leber <- data.frame(Variable = c(
+    rep("Género", 3),
+    rep("Gen materno", 2),
+    rep("Gen paterno", 2)),
+  Categoría = c(
+    names(table(datos_leber$Gender)),
+    names(table(datos_leber$Genes.in.mother.s.side)),
+    names(table(datos_leber$Paternal.gene))),
+  Frecuencia = c(as.numeric(table(datos_leber$Gender)),
+    as.numeric(table(datos_leber$Genes.in.mother.s.side)),
+    as.numeric(table(datos_leber$Paternal.gene))))
+```
+
+```{r tablas, echo=FALSE}
+knitr::kable(leber_analisis, align = "c", caption = "Tabla 3. Estadísticos descriptivos de las variables numéricas en pacientes con Neuropatía óptica hereditaria de Leber (n = 488).")
+
+knitr::kable(
+  tabla_freq_leber,
+  align = "c",
+  caption = "Tabla 4. Frecuencias absolutas de las variables categóricas en pacientes con Neuropatía óptica hereditaria de Leber.")
+```
+
+
+Para visualizar de forma clara la distribución individual de cada variable, se representaron diagramas de barras para las **variables categóricas** (`Gender`, `Genes.in.mother.s.side` y `Paternal.gene`) y diagramas de cajas (boxplots) para las **variables numéricas** (`Patient.Age`, `Blood.cell.count..mcL.` y `White.Blood.cell.count..thousand.per.microliter.`)
+
+```{r graficos descriptivos leber, echo=FALSE, fig.align='center', out.width="60%", fig.cap=c("Gráfico 4. Distribución por género en pacientes con LHON.", "Gráfico 5. Presencia de gen materno en pacientes con LHON.", "Gráfico 6. Presencia de gen paterno en pacientes con LHON.", "Gráfico 7. Distribución de la edad en pacientes con LHON.", "Gráfico 8. Recuento de glóbulos rojos en pacientes con LHON.", "Gráfico 9. Recuento de glóbulos blancos en pacientes con LHON.")}
+
+datos_leber %>%
+  ggplot(aes(x = Gender, fill = Gender)) +
+  geom_bar() +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Distribución por género (LHON)", x = "Género", y = "Frecuencia") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, fill = Genes.in.mother.s.side)) +
+  geom_bar() +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Presencia de gen materno (LHON)", x = "Gen materno", y = "Frecuencia") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+datos_leber %>%
+  ggplot(aes(x = Paternal.gene, fill = Paternal.gene)) +
+  geom_bar() +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Presencia de gen paterno (LHON)", x = "Gen paterno", y = "Frecuencia") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# Diagramas de cajas (boxplots) para variables numéricas
+datos_leber %>%
+  ggplot(aes(x = "Pacientes", y = Patient.Age)) +
+  geom_boxplot(fill = "#31688E", alpha = 0.8) +
+  labs(title = "Distribución de la edad (LHON)", x = "", y = "Edad (años)") +
+  theme_minimal()
+
+datos_leber %>%
+  ggplot(aes(x = "Pacientes", y = Blood.cell.count..mcL.)) +
+  geom_boxplot(fill = "#35B779", alpha = 0.8) +
+  labs(title = "Recuento de glóbulos rojos (LHON)", x = "", y = "Glóbulos rojos (mcL)") +
+  theme_minimal()
+
+datos_leber %>%
+  ggplot(aes(x = "Pacientes", y = White.Blood.cell.count..thousand.per.microliter.)) +
+  geom_boxplot(fill = "#FDE725", alpha = 0.8) +
+  labs(title = "Recuento de glóbulos blancos (LHON)", x = "", y = "Glóbulos blancos (miles/ul)") +
+  theme_minimal()
+```
+
+**Lo que este análisis descriptivo representa es:**
+
+**Predominio de la herencia materna:** 
+En la muestra analizada ($n = 488$ pacientes con la enfermedad), se observa una clara predominancia de la presencia del gen por **vía materna (Yes)**, reflejando visualmente el patrón de transmisión **mitocondrial** característico de esta patología.
+
+**Perfil homogéneo:**
+Las variables numéricas **(edad, glóbulos rojos y glóbulos blancos)** muestran distribuciones estables sin valores extremos anómalos relevantes, y el **género** se distribuye de forma equilibrada.
+
+#### Análisis Test de independencia.
+
+Antes de aplicar los contrastes de hipótesis y el modelo de regresión logística, se prepararon las variables categóricas como factores y se fijó **'No'** como categoría de referencia para que los análisis posteriores evalúen la probabilidad de presentar el gen **'Yes'** frente a no presentarlo **'No'**.   
+
+Posteriormente, para comprobar si la presencia del gen materno (`Genes.in.mother.s.side`) guarda relación con el gen paterno (`Paternal.gene`) o con el sexo biológico (`Gender`), se representaron diagramas de barras apiladas en proporciones (0–100 %) y se aplicó el test de independencia de chi-cuadrado.
+
+```{r graficos_chisq_leber, echo=FALSE, fig.align='center', out.width="60%", fig.cap=c("Gráfico 10. Herencia paterna según gen materno en pacientes con LHON.", "Gráfico 11. Distribución por género según gen materno en pacientes con LHON.", "Gráfico 12. Distribución por género según gen paterno en pacientes con LHON.")}
+datos_leber <- datos_leber %>%
+  mutate(Gender = as.factor(Gender),
+    Genes.in.mother.s.side = relevel(as.factor(Genes.in.mother.s.side), ref = "No"),
+    Paternal.gene = relevel(as.factor(Paternal.gene), ref = "No"))
+
+# Extraer vectores de las variables categóricas
+valores_maternos <- datos_leber %>% 
+  pull(Genes.in.mother.s.side)
+valores_paternos <- datos_leber %>%
+  pull(Paternal.gene)
+valores_genero <- datos_leber %>%
+  pull(Gender)
+
+# Gráfica gen materno vs gen paterno
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, fill = Paternal.gene)) +
+  geom_bar(position = "fill", alpha = 0.9) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Herencia paterna según gen materno", x = "Gen materno", y = "Porcentaje (%)") +
+  theme_minimal()
+
+# Gráfica gen materno vs género
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, fill = Gender)) +
+  geom_bar(position = "fill", alpha = 0.9) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Distribución por género según gen materno", x = "Gen materno", y = "Porcentaje (%)") +
+  theme_minimal()
+
+# Gráfica gen paterno vs género
+datos_leber %>%
+  ggplot(aes(x = Paternal.gene, fill = Gender)) +
+  geom_bar(position = "fill", alpha = 0.9) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(option = "viridis") +
+  labs(title = "Distribución por género según gen paterno", x = "Gen paterno", y = "Porcentaje (%)") +
+  theme_minimal()
+```
+
+```{r test de independencia}
+# Test de independencia gen materno vs gen paterno
+chisq_genes <- chisq.test(valores_maternos, valores_paternos)
+print(chisq_genes)
+
+# Test de independencia gen materno vs género
+chisq_madre_genero <- chisq.test(valores_maternos, valores_genero)
+print(chisq_madre_genero)
+
+# Test de independencia gen paterno vs género
+chisq_padre_genero <- chisq.test(valores_paternos, valores_genero)
+print(chisq_padre_genero)
+```
+
+Todos los cruces entre el gen materno, el gen paterno y el género arrojaron valores de $p > 0,05$. Por tanto, no se rechaza la hipótesis nula: la presencia del gen hereditario materno es independiente del sexo biológico del paciente y de la presencia de variantes en el gen paterno.
+
+#### Análisis T.test.
+
+Una vez evaluadas las variables categóricas, el siguiente paso consiste en **analizar** si la edad del paciente (`Patient.Age`), el recuento de glóbulos rojos (`Blood.cell.count..mcL.`) o el recuento de glóbulos blancos (`White.Blood.cell.count..thousand.per.microliter.`) **presentan diferencias significativas en función de la presencia o ausencia del gen materno y paterno.** 
+
+Para explorar visualmente estas comparaciones se emplearon diagramas de cajas con dispersión de puntos (jitter), seguidos de la prueba (t.test()):
+
+```{r graficos_ttest_leber, echo=FALSE, fig.align='center', out.width="60%", fig.cap=c("Gráfico 13. Edad según gen materno en pacientes con LHON.", "Gráfico 14. Edad según gen paterno en pacientes con LHON.", "Gráfico 15. Recuento de glóbulos rojos según gen materno en pacientes con LHON.", "Gráfico 16. Recuento de glóbulos rojos según gen paterno en pacientes con LHON.", "Gráfico 17. Recuento de glóbulos blancos según gen materno en pacientes con LHON.", "Gráfico 18. Recuento de glóbulos blancos según gen paterno en pacientes con LHON.")}
+
+# Edad vs gen materno y paterno
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, y = Patient.Age, color = Genes.in.mother.s.side)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Edad según gen materno", x = "Gen materno", y = "Edad (años)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+datos_leber %>%
+  ggplot(aes(x = Paternal.gene, y = Patient.Age, color = Paternal.gene)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Edad según gen paterno", x = "Gen paterno", y = "Edad (años)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# Glóbulos rojos vs gen materno y paterno
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, y = Blood.cell.count..mcL., color = Genes.in.mother.s.side)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Glóbulos rojos según gen materno", x = "Gen materno", y = "Células sanguíneas (mcL)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+datos_leber %>%
+  ggplot(aes(x = Paternal.gene, y = Blood.cell.count..mcL., color = Paternal.gene)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Glóbulos rojos según gen paterno", x = "Gen paterno", y = "Células sanguíneas (mcL)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# Glóbulos blancos vs gen materno y paterno
+datos_leber %>%
+  ggplot(aes(x = Genes.in.mother.s.side, y = White.Blood.cell.count..thousand.per.microliter., color = Genes.in.mother.s.side)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Glóbulos blancos según gen materno", x = "Gen materno", y = "Glóbulos blancos (miles/ul)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+datos_leber %>%
+  ggplot(aes(x = Paternal.gene, y = White.Blood.cell.count..thousand.per.microliter., color = Paternal.gene)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  scale_color_viridis_d(option = "viridis", end = 0.8) +
+  labs(title = "Glóbulos blancos según gen paterno", x = "Gen paterno", y = "Glóbulos blancos (miles/ul)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r t-test}
+# Extraemos vectores numéricos
+edad <- datos_leber %>% 
+  pull(Patient.Age)
+c_sanguineas <- datos_leber %>%
+  pull(Blood.cell.count..mcL.)
+g_blancos <- datos_leber %>%
+  pull(White.Blood.cell.count..thousand.per.microliter.)
+
+# t.test para gen materno
+t.test(edad ~ valores_maternos)
+t.test(c_sanguineas ~ valores_maternos)
+t.test(g_blancos ~ valores_maternos)
+
+# t.test para gen paterno
+t.test(edad ~ valores_paternos)
+t.test(c_sanguineas ~ valores_paternos)
+t.test(g_blancos ~ valores_paternos)
+```
+
+Al comparar las medias de **edad, glóbulos rojos y glóbulos blancos** según la **presencia** (Yes) o **ausencia** (No) del **gen materno (y paterno)**, todos los contrastes obtuvieron valores de $p > 0,05$.   En consecuencia, **no se rechaza la hipótesis nula:** los parámetros hematológicos analizados y la edad del paciente no varían significativamente en función de haber heredado el gen.
+
+## Modelo lineal generalizado (GLM) para la Neuropatía óptica hereditaria de Leber.
+
+Para responder de forma conjunta a la hipótesis principal, las pruebas de correlación y regresión lineal simple (lm) se omitieron debido a que la variable respuesta (`Genes.in.mother.s.side`) es una variable categórica binaria (Yes/No). Dado que la **patología es mitocondrial y de transmisión exclusivamente materna**, lo más coherente es ajustar un modelo lineal generalizado (GLM) de familia binomial para comprobar si la edad, el género y los recuentos sanguíneos explican de manera multivariante la presencia del gen materno (omitiendo el modelo para el gen paterno).
+
+```{r ajuste glm, echo=TRUE}
+modelo_glm_madre <- glm(Genes.in.mother.s.side ~ Patient.Age + Gender + Blood.cell.count..mcL. + White.Blood.cell.count..thousand.per.microliter., data = datos_leber, family = binomial)
+
+summary(modelo_glm_madre)
+```
+
+Al evaluar los resultados del modelo de regresión logística (AIC = `r round(AIC(modelo_glm_madre), 2)`), ninguna de las variables explicativas resultó estadísticamente significativa:
+
+- **Edad (`Patient.Age`):** $p = 0,755$
+- **Género femenino (`GenderFemale`):** $p = 0,090$
+- **Género masculino (`GenderMale`):** $p = 0,710$
+- **Glóbulos rojos (`Blood.cell.count..mcL.`):** $p = 0,949$
+- **Glóbulos blancos (`White.Blood.cell.count..thousand.per.microliter.`):** $p = 0,199$
+
+Dado que se toma por defecto la categoría **Ambiguous** como nivel de referencia (por orden alfabético), el modelo compara frente a ella tanto la categoría **Female** ($p = 0,090$) como **Male** ($p = 0,710$). Al ser ambos valores de $p > 0,05$, se confirma que **no existen diferencias estadísticamente significativas** según el género en la probabilidad de heredar el gen materno, respaldando la hipótesis nula.
+
+Asimismo, la **mínima reducción** observada entre la desviación nula **(530.55)** y la desviación residual **(525.72)** confirma la **ausencia de capacidad predictiva** del conjunto de variables clínicas y demográficas sobre la presencia del gen materno, por ello no procede realizar predicciones sobre nuevos casos.
+
+## Conclusión general para la Neuropatía óptica hereditaria de Leber.
+
+De manera global, los resultados obtenidos nos permiten **no rechazar la hipótesis nula:** la edad, el género y los parámetros analíticos sanguíneos no están asociados con la herencia del gen materno en pacientes con Neuropatía óptica hereditaria de Leber **(p>0,05)** en todas las pruebas bivariantes y en el modelo multivariante GLM.
+
+Esto resulta coherente con la biología de la enfermedad, al tratarse de un trastorno mitocondrial de transmisión exclusivamente materna, la herencia del gen ocurre de manera independiente a las características clínicas, hematológicas o al sexo biológico del individuo (aunque a nivel clínico los varones presenten una mayor penetrancia o expresión de los síntomas visuales). De este modo, al igual que ocurre en el cáncer, los resultados muestran que los recuentos celulares y las variables demográficas básicas resultan insuficientes para explicar la patología, por lo que sería interesante explorar a futuro otras líneas basadas en marcadores moleculares mitocondriales, factores genéticos moduladores o exposiciones ambientales que podrían condicionar la penetrancia clínica de la enfermedad en el sexo masculino.
