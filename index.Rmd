@@ -472,7 +472,5 @@ Los análisis descriptivos, bivariantes y multivariantes realizados sobre los pa
 
 Por un  lado, la exploración de los antecedentes familiares muestra que la mayoría de los casos aparecen sin varaitnes registradas en ninguno de los progenitores y que la herencia materna y paterna actúan de manera independiente entre sí, lo cual es coherente con el peso que tienen las **mutaciones somáticas adquiridas (*de novo*)** y los factores ambientales frente a la herencia geminal clásica, especialmente al comparar el cáncer con otros trastornos estrictamente monogénicos o mitocondriales. 
 
-Por otro lado, ni el recuento de glóbulos blancos ni el de células sanguíneas ni la edad muestran diferencias estadísticamente significativas tanto en los contrastes individuales como en e l momdelo lineal generalizado (GLM), lo que refleja la gran heterogeneidad biológica entre distintos tipos de timores y confirma que los parámetros generales de la sangre no bastan por sí solos para caracterizar esta patología. 
-
 De este modo, los resultados respaldan la necesidad de abordar el estudio del cáncer desde una perspectiva integradora que combine información genética, molecular y clínica más específica, más allá de los antecedentes parentales básicos o los recuentos celulares rutinarios.
 
