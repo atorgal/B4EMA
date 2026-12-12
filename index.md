@@ -11,12 +11,24 @@ Elena Montero Solis, Marta Pedraza Ramírez y Alba Tortosa Galvín
   - [1.3 Selección de variables y estructura del dataset
     limpio.](#13-selección-de-variables-y-estructura-del-dataset-limpio)
 - [2 **Hipótesis**.](#2-hipótesis)
-  - [2.1 **Hipótesis para la Neuropatía Óptica hereditaria de
+  - [2.1 **Hipótesis para la Neuropatía Óptica Hereditaria de
     Leber:**](#21-hipótesis-para-la-neuropatía-óptica-hereditaria-de-leber)
   - [2.2 **Hipótesis para el Cáncer:**](#22-hipótesis-para-el-cáncer)
 - [3 **Materiales y métodos**.](#3-materiales-y-métodos)
   - [3.1 **Materiales**](#31-materiales)
   - [3.2 **Métodos**](#32-métodos)
+<<<<<<< HEAD
+=======
+  - [3.3 Modelo lineal generalizado (GLM) para el
+    Cáncer](#33-modelo-lineal-generalizado-glm-para-el-cáncer)
+  - [3.4 Conclusión general para el
+    Cáncer](#34-conclusión-general-para-el-cáncer)
+  - [3.5 Modelo lineal generalizado (GLM) para la Neuropatía óptica
+    hereditaria de
+    Leber.](#35-modelo-lineal-generalizado-glm-para-la-neuropatía-óptica-hereditaria-de-leber)
+  - [3.6 Conclusión general para la Neuropatía óptica hereditaria de
+    Leber.](#36-conclusión-general-para-la-neuropatía-óptica-hereditaria-de-leber)
+>>>>>>> 2e971418bc24bd2b08c0cfa60dcef55176c2c765
 
 |  |
 |:--:|
@@ -87,17 +99,17 @@ herencia y predisposición genética:
 - **Cáncer (`Cancer`)**: es una enfermedad multifactorial compleja en la
   que intervienen tanto alteraciones genéticas heredadas en genes de
   susceptibilidad como factores ambientales e inestabilidad genómica
-  ([Vessey, Norbury, and Hickson 1999](#ref-Genetic_disorder_cancer);
-  [Pérez-Ramı́rez et al. 2020](#ref-Cancer_hospital_mexico)). La
-  identificación de antecedentes familiares en línea materna o paterna
-  resulta clave para detectar síndromes de predisposición hereditaria y
-  establecer estrategias de prevención precoz ([LOS
+  ([Vessey et al. 1999](#ref-Genetic_disorder_cancer); [Pérez-Ramı́rez et
+  al. 2020](#ref-Cancer_hospital_mexico)). La identificación de
+  antecedentes familiares en línea materna o paterna resulta clave para
+  detectar síndromes de predisposición hereditaria y establecer
+  estrategias de prevención precoz ([LOS
   2012](#ref-Consenso_cancer_sociedad_española)).
 - **Neuropatía óptica hereditaria de Leber
   (`Leber's hereditary optic neuropathy`, LHON)**: es una enfermedad
   neurodegenerativa de **herencia mitocondrial** caracterizada por la
   pérdida aguda de la visión central debido a la degeneración de las
-  células ganglionares de la retina ([Man, Turnbull, and Chinnery
+  células ganglionares de la retina ([Man et al.
   2002](#ref-Leber_hereditary_optic_neuropathy)). Clásicamente afecta
   con mayor frecuencia a varones jóvenes y presenta una marcada
   penetrancia incompleta, donde la edad de inicio y la expresión clínica
@@ -141,7 +153,7 @@ Importar dataset limpio (usamos row.names = 1 para eliminar la primera
 columna que no tiene información de nuestras variables).
 
 ``` r
-datos_limpios <- read.csv("data_seleccion_limpio.csv", row.names = 1)
+datos_limpios <- read.csv("train_genetic_disorders.csv/data_seleccion_limpio.csv", row.names = 1)
 ```
 
 ### 1.3.2 Estructura general de las variables.
@@ -177,24 +189,23 @@ estadísticos posteriores.
 
 # 2 **Hipótesis**.
 
-Neuropatía óptica -\> Edad, variantes de la madre, género y glóbulos
-blancos Cáncer -\> edad, variantes maternos y paternos, recuento de
-glóbulos blancos y células sanguíneas
+## 2.1 **Hipótesis para la Neuropatía Óptica Hereditaria de Leber:**
 
-## 2.1 **Hipótesis para la Neuropatía Óptica hereditaria de Leber:**
+### 2.1.1 **Justificación biológica:**
 
-### 2.1.1 **Hipótesis nula:**
+La neuropatía óptica hereditaria de Leber es un trastorno mitocondrial
+de transmisión exclusivamente materna, por lo que el perfil clínico y
+demográfico no debería condicionar la herencia del gen.
 
-No existe relación estadísticamente significativa entre entre las
-variables edad, variantes en genes maternos, recuento de glóbulos
-blancos y células sanguíneas sobre la Neuropatía Óptica hereditaria de
-Leber.
+### 2.1.2 **Hipótesis nula:**
 
-### 2.1.2 **Hipótesis alternativa:**
+La edad, el género y los recuentos sanguíneos no están asociados con
+presentar el gen hereditario materno.
 
-Existe relación estadísticamente significativa entre las variables edad,
-variantes en genes maternos, recuento de glóbulos blancos y células
-sanguíneas sobre la Neuropatía Óptica hereditaria de Leber.
+### 2.1.3 **Hipótesis alternativa:**
+
+Al menos una de estas variables sí se relaciona con la presencia del gen
+materno.
 
 ## 2.2 **Hipótesis para el Cáncer:**
 
@@ -673,8 +684,498 @@ información genética, molecular y clínica más específica, más allá de
 los antecedentes parentales básicos o los recuentos celulares
 rutinarios.
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+### 3.4.1 Análisis estadísticos descriptivos para la Neuropatía óptica hereditaria de Leber
+
+Para caracterizar el subconjunto de pacientes diagnosticados con
+Neuropatía óptica hereditaria de Leber ($n = 488$), se filtró el
+conjunto de datos depurado (`datos_seleccion_limpio.csv`) y se realizó
+una exploración descriptiva inicial de las variables demográficas,
+genéticas y hematológicas incluidas en el estudio.
+
+Este resumen inicial permite observar cómo se comportan las variables
+por separado, comprobar qué categoría predomina en las variables
+cualitativas y detectar la posible presencia de valores extremos
+atípicos en las variables numéricas antes de abordar los contrastes de
+hipótesis.
+
+La variable género se distribuye de forma equilibrada entre las
+categorías registradas (Female, Male y Ambiguous), siendo esta última
+una categoría propia del dataset original que recoge casos con sexo
+biológico no determinado o ambiguo en el registro clínico.
+
+| edad_media | edad_mediana | edad_sd | wbc_media | wbc_mediana | wbc_sd | rbc_media | rbc_mediana | rbc_sd |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 6.8 | 7 | 4.39 | 7.46 | 7.48 | 2.66 | 4.9 | 4.9 | 0.19 |
+
+Tabla 3. Estadísticos descriptivos de las variables numéricas en
+pacientes con Neuropatía óptica hereditaria de Leber (n = 488).
+
+|  Variable   | Categoría | Frecuencia |
+|:-----------:|:---------:|:----------:|
+|   Género    | Ambiguous |    174     |
+|   Género    |  Female   |    151     |
+|   Género    |   Male    |    163     |
+| Gen materno |    No     |    114     |
+| Gen materno |    Yes    |    374     |
+| Gen paterno |    No     |    183     |
+| Gen paterno |    Yes    |    305     |
+
+Tabla 4. Frecuencias absolutas de las variables categóricas en pacientes
+con Neuropatía óptica hereditaria de Leber.
+
+Para visualizar de forma clara la distribución individual de cada
+variable, se representaron diagramas de barras para las **variables
+categóricas** (`Gender`, `Genes.in.mother.s.side` y `Paternal.gene`) y
+diagramas de cajas (boxplots) para las **variables numéricas**
+(`Patient.Age`, `Blood.cell.count..mcL.` y
+`White.Blood.cell.count..thousand.per.microliter.`)
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-1.png" alt="Gráfico 4. Distribución por género en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 4. Distribución por género en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-2.png" alt="Gráfico 5. Presencia de gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 5. Presencia de gen materno en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-3.png" alt="Gráfico 6. Presencia de gen paterno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 6. Presencia de gen paterno en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-4.png" alt="Gráfico 7. Distribución de la edad en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 7. Distribución de la edad en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-5.png" alt="Gráfico 8. Recuento de glóbulos rojos en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 8. Recuento de glóbulos rojos en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos descriptivos leber-6.png" alt="Gráfico 9. Recuento de glóbulos blancos en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 9. Recuento de glóbulos blancos en pacientes con LHON.
+</p>
+
+</div>
+
+**Lo que este análisis descriptivo representa es:**
+
+**Predominio de la herencia materna:** En la muestra analizada
+($n = 488$ pacientes con la enfermedad), se observa una clara
+predominancia de la presencia del gen por **vía materna (Yes)**,
+reflejando visualmente el patrón de transmisión **mitocondrial**
+característico de esta patología.
+
+**Perfil homogéneo:** Las variables numéricas **(edad, glóbulos rojos y
+glóbulos blancos)** muestran distribuciones estables sin valores
+extremos anómalos relevantes, y el **género** se distribuye de forma
+equilibrada.
+
+#### 3.4.1.1 Análisis Test de independencia.
+
+Antes de aplicar los contrastes de hipótesis y el modelo de regresión
+logística, se prepararon las variables categóricas como factores y se
+fijó **‘No’** como categoría de referencia para que los análisis
+posteriores evalúen la probabilidad de presentar el gen **‘Yes’** frente
+a no presentarlo **‘No’**.
+
+Posteriormente, para comprobar si la presencia del gen materno
+(`Genes.in.mother.s.side`) guarda relación con el gen paterno
+(`Paternal.gene`) o con el sexo biológico (`Gender`), se representaron
+diagramas de barras apiladas en proporciones (0–100 %) y se aplicó el
+test de independencia de chi-cuadrado.
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_chisq_leber-1.png" alt="Gráfico 10. Herencia paterna según gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 10. Herencia paterna según gen materno en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_chisq_leber-2.png" alt="Gráfico 11. Distribución por género según gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 11. Distribución por género según gen materno en pacientes con
+LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_chisq_leber-3.png" alt="Gráfico 12. Distribución por género según gen paterno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 12. Distribución por género según gen paterno en pacientes con
+LHON.
+</p>
+
+</div>
+
+``` r
+# Test de independencia gen materno vs gen paterno
+chisq_genes <- chisq.test(valores_maternos, valores_paternos)
+print(chisq_genes)
+```
+
+    ## 
+    ##  Pearson's Chi-squared test with Yates' continuity correction
+    ## 
+    ## data:  valores_maternos and valores_paternos
+    ## X-squared = 0.02747, df = 1, p-value = 0.8684
+
+``` r
+# Test de independencia gen materno vs género
+chisq_madre_genero <- chisq.test(valores_maternos, valores_genero)
+print(chisq_madre_genero)
+```
+
+    ## 
+    ##  Pearson's Chi-squared test
+    ## 
+    ## data:  valores_maternos and valores_genero
+    ## X-squared = 3.0038, df = 2, p-value = 0.2227
+
+``` r
+# Test de independencia gen paterno vs género
+chisq_padre_genero <- chisq.test(valores_paternos, valores_genero)
+print(chisq_padre_genero)
+```
+
+    ## 
+    ##  Pearson's Chi-squared test
+    ## 
+    ## data:  valores_paternos and valores_genero
+    ## X-squared = 1.3019, df = 2, p-value = 0.5215
+
+Todos los cruces entre el gen materno, el gen paterno y el género
+arrojaron valores de $p > 0,05$. Por tanto, no se rechaza la hipótesis
+nula: la presencia del gen hereditario materno es independiente del sexo
+biológico del paciente y de la presencia de variantes en el gen paterno.
+
+#### 3.4.1.2 Análisis T.test.
+
+Una vez evaluadas las variables categóricas, el siguiente paso consiste
+en **analizar** si la edad del paciente (`Patient.Age`), el recuento de
+glóbulos rojos (`Blood.cell.count..mcL.`) o el recuento de glóbulos
+blancos (`White.Blood.cell.count..thousand.per.microliter.`) **presentan
+diferencias significativas en función de la presencia o ausencia del gen
+materno y paterno.**
+
+Para explorar visualmente estas comparaciones se emplearon diagramas de
+cajas con dispersión de puntos (jitter), seguidos de la prueba
+(t.test()):
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-1.png" alt="Gráfico 13. Edad según gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 13. Edad según gen materno en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-2.png" alt="Gráfico 14. Edad según gen paterno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 14. Edad según gen paterno en pacientes con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-3.png" alt="Gráfico 15. Recuento de glóbulos rojos según gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 15. Recuento de glóbulos rojos según gen materno en pacientes
+con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-4.png" alt="Gráfico 16. Recuento de glóbulos rojos según gen paterno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 16. Recuento de glóbulos rojos según gen paterno en pacientes
+con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-5.png" alt="Gráfico 17. Recuento de glóbulos blancos según gen materno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 17. Recuento de glóbulos blancos según gen materno en pacientes
+con LHON.
+</p>
+
+</div>
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/graficos_ttest_leber-6.png" alt="Gráfico 18. Recuento de glóbulos blancos según gen paterno en pacientes con LHON." width="60%" />
+<p class="caption">
+
+Gráfico 18. Recuento de glóbulos blancos según gen paterno en pacientes
+con LHON.
+</p>
+
+</div>
+
+``` r
+# Extraemos vectores numéricos
+edad <- datos_leber %>% 
+  pull(Patient.Age)
+c_sanguineas <- datos_leber %>%
+  pull(Blood.cell.count..mcL.)
+g_blancos <- datos_leber %>%
+  pull(White.Blood.cell.count..thousand.per.microliter.)
+
+# t.test para gen materno
+t.test(edad ~ valores_maternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  edad by valores_maternos
+    ## t = 0.24114, df = 205.5, p-value = 0.8097
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.7688306  0.9831096
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          6.877193          6.770053
+
+``` r
+t.test(c_sanguineas ~ valores_maternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  c_sanguineas by valores_maternos
+    ## t = -0.060698, df = 202.38, p-value = 0.9517
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.03859532  0.03629005
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          4.897726          4.898879
+
+``` r
+t.test(g_blancos ~ valores_maternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  g_blancos by valores_maternos
+    ## t = -1.2726, df = 187.47, p-value = 0.2047
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.9216370  0.1988244
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          7.187481          7.548887
+
+``` r
+# t.test para gen paterno
+t.test(edad ~ valores_paternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  edad by valores_paternos
+    ## t = 1.3351, df = 386.26, p-value = 0.1826
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.2582701  1.3511663
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          7.136612          6.590164
+
+``` r
+t.test(c_sanguineas ~ valores_paternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  c_sanguineas by valores_paternos
+    ## t = 0.5461, df = 401.15, p-value = 0.5853
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.02435526  0.04309104
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          4.904464          4.895096
+
+``` r
+t.test(g_blancos ~ valores_paternos)
+```
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  g_blancos by valores_paternos
+    ## t = 0.95747, df = 378.34, p-value = 0.3389
+    ## alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.2519057  0.7300870
+    ## sample estimates:
+    ##  mean in group No mean in group Yes 
+    ##          7.613892          7.374801
+
+Al comparar las medias de **edad, glóbulos rojos y glóbulos blancos**
+según la **presencia** (Yes) o **ausencia** (No) del **gen materno (y
+paterno)**, todos los contrastes obtuvieron valores de $p > 0,05$. En
+consecuencia, **no se rechaza la hipótesis nula:** los parámetros
+hematológicos analizados y la edad del paciente no varían
+significativamente en función de haber heredado el gen.
+
+## 3.5 Modelo lineal generalizado (GLM) para la Neuropatía óptica hereditaria de Leber.
+
+Para responder de forma conjunta a la hipótesis principal, las pruebas
+de correlación y regresión lineal simple (lm) se omitieron debido a que
+la variable respuesta (`Genes.in.mother.s.side`) es una variable
+categórica binaria (Yes/No). Dado que la **patología es mitocondrial y
+de transmisión exclusivamente materna**, lo más coherente es ajustar un
+modelo lineal generalizado (GLM) de familia binomial para comprobar si
+la edad, el género y los recuentos sanguíneos explican de manera
+multivariante la presencia del gen materno (omitiendo el modelo para el
+gen paterno).
+
+``` r
+modelo_glm_madre <- glm(Genes.in.mother.s.side ~ Patient.Age + Gender + Blood.cell.count..mcL. + White.Blood.cell.count..thousand.per.microliter., data = datos_leber, family = binomial)
+
+summary(modelo_glm_madre)
+```
+
+    ## 
+    ## Call:
+    ## glm(formula = Genes.in.mother.s.side ~ Patient.Age + Gender + 
+    ##     Blood.cell.count..mcL. + White.Blood.cell.count..thousand.per.microliter., 
+    ##     family = binomial, data = datos_leber)
+    ## 
+    ## Coefficients:
+    ##                                                   Estimate Std. Error z value
+    ## (Intercept)                                       0.509843   2.842814   0.179
+    ## Patient.Age                                      -0.007711   0.024721  -0.312
+    ## GenderFemale                                      0.459608   0.271447   1.693
+    ## GenderMale                                        0.093565   0.251687   0.372
+    ## Blood.cell.count..mcL.                            0.037110   0.578644   0.064
+    ## White.Blood.cell.count..thousand.per.microliter.  0.052352   0.040734   1.285
+    ##                                                  Pr(>|z|)  
+    ## (Intercept)                                        0.8577  
+    ## Patient.Age                                        0.7551  
+    ## GenderFemale                                       0.0904 .
+    ## GenderMale                                         0.7101  
+    ## Blood.cell.count..mcL.                             0.9489  
+    ## White.Blood.cell.count..thousand.per.microliter.   0.1987  
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## (Dispersion parameter for binomial family taken to be 1)
+    ## 
+    ##     Null deviance: 530.55  on 487  degrees of freedom
+    ## Residual deviance: 525.72  on 482  degrees of freedom
+    ## AIC: 537.72
+    ## 
+    ## Number of Fisher Scoring iterations: 4
+
+Al evaluar los resultados del modelo de regresión logística (AIC =
+537.72), ninguna de las variables explicativas resultó estadísticamente
+significativa:
+
+- **Edad (`Patient.Age`):** $p = 0,755$
+- **Género femenino (`GenderFemale`):** $p = 0,090$
+- **Género masculino (`GenderMale`):** $p = 0,710$
+- **Glóbulos rojos (`Blood.cell.count..mcL.`):** $p = 0,949$
+- **Glóbulos blancos
+  (`White.Blood.cell.count..thousand.per.microliter.`):** $p = 0,199$
+
+Dado que se toma por defecto la categoría **Ambiguous** como nivel de
+referencia (por orden alfabético), el modelo compara frente a ella tanto
+la categoría **Female** ($p = 0,090$) como **Male** ($p = 0,710$). Al
+ser ambos valores de $p > 0,05$, se confirma que **no existen
+diferencias estadísticamente significativas** según el género en la
+probabilidad de heredar el gen materno, respaldando la hipótesis nula.
+
+Asimismo, la **mínima reducción** observada entre la desviación nula
+**(530.55)** y la desviación residual **(525.72)** confirma la
+**ausencia de capacidad predictiva** del conjunto de variables clínicas
+y demográficas sobre la presencia del gen materno, por ello no procede
+realizar predicciones sobre nuevos casos.
+
+## 3.6 Conclusión general para la Neuropatía óptica hereditaria de Leber.
+
+De manera global, los resultados obtenidos nos permiten **no rechazar la
+hipótesis nula:** la edad, el género y los parámetros analíticos
+sanguíneos no están asociados con la herencia del gen materno en
+pacientes con Neuropatía óptica hereditaria de Leber **(p\>0,05)** en
+todas las pruebas bivariantes y en el modelo multivariante GLM.
+
+Esto resulta coherente con la biología de la enfermedad, al tratarse de
+un trastorno mitocondrial de transmisión exclusivamente materna, la
+herencia del gen ocurre de manera independiente a las características
+clínicas, hematológicas o al sexo biológico del individuo (aunque a
+nivel clínico los varones presenten una mayor penetrancia o expresión de
+los síntomas visuales). De este modo, al igual que ocurre en el cáncer,
+los resultados muestran que los recuentos celulares y las variables
+demográficas básicas resultan insuficientes para explicar la patología,
+por lo que sería interesante explorar a futuro otras líneas basadas en
+marcadores moleculares mitocondriales, factores genéticos moduladores o
+exposiciones ambientales que podrían condicionar la penetrancia clínica
+de la enfermedad en el sexo masculino.
+
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-Cohorte_Swedish" class="csl-entry">
 
@@ -687,9 +1188,9 @@ Optic Neuropathy: A Swedish Cohort.” *Eye*, 1–8.
 
 <div id="ref-Consenso_cancer_sociedad_española" class="csl-entry">
 
-LOS, CÓMO SE IDENTIFICAN. 2012. “Consenso En cáncer Hereditario Entre La
+LOS, CÓMO SE IDENTIFICAN. 2012. *Consenso En cáncer Hereditario Entre La
 Sociedad Española de Oncologı́a médica (SEOM) y Las Sociedades de
-Atención Primaria (SEMFYC, SEMERGEN y SEMG).”
+Atención Primaria (SEMFYC, SEMERGEN y SEMG)*.
 
 </div>
 
@@ -714,12 +1215,11 @@ Jua Mex* 87 (4): 203–13.
 <div id="ref-Manifestaciones_e_identificacion_Leber" class="csl-entry">
 
 Santiesteban-Freixas, Rosaralis, M Rodrı́guez-Hernández, CE
-Mendoza-Santiesteban, M Carrero-Salgado, M Francisco-Plasencia, I
-Mendez-Larramendi, S Vidal-Casalı́s, R Rivero-Reyes, and M Hirano. 1999.
-“Manifestaciones Clı́nicas e Identificación Molecular de Pacientes Con
-Neuropatı́a <span class="nocase">ó</span>ptica Hereditaria de Leber En
-Centro de Referencia Nacional Para La Neuroftalmologı́a En Cuba.” *Rev
-Neurol* 29 (5): 408–15.
+Mendoza-Santiesteban, et al. 1999. “Manifestaciones Clı́nicas e
+Identificación Molecular de Pacientes Con Neuropatı́a
+<span class="nocase">ó</span>ptica Hereditaria de Leber En Centro de
+Referencia Nacional Para La Neuroftalmologı́a En Cuba.” *Rev Neurol* 29
+(5): 408–15.
 
 </div>
 
